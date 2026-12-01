@@ -115,6 +115,10 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
 - [wheelhouse](https://github.com/lavallee/wheelhouse) — A shared template for internal admin tools: a running admin, copy-and-sync parts, and a Starlette backend contract.
 - [llm-bingo](https://github.com/lavallee/llm-bingo) — Bingo for LLM-isms, scored against your own transcripts.
 
+## December 2026
+
+**Dec 01 — [toucan v0.24.0 and v0.25.0](https://github.com/lavallee/toucan/releases).** Diagrams and figures that look like they belong on a page. In 0.24.0, a diagram engine such as [open-diagram](https://github.com/lukendeasy/open-diagram) can lay a spec out and toucan draws it, then turns a person's drags, renames and new arrows back into edits to the spec. Kit shapes draw richer pieces from a JSON template, and you can design one by drawing it from ordinary boxes and baking it. In 0.25.0, the Admiralty palette draws a canvas the way an Admiralty chart is drawn: one navy ink, area tints for categories, a single magenta hot spot per figure, and solid and dotted lines for the person and the agent. It brings its own type (Source Sans 3, Instrument Serif, Fragment Mono), which SVG exports carry. Four kits come with it for title blocks, parts of a system, callouts and figures, and you can set a canvas's palette for everyone from its card on the index. [Code](https://github.com/lavallee/toucan) · [Docs](https://github.com/lavallee/toucan/blob/v0.25.0/docs/admiralty.md)
+
 ## November 2026
 
 **Nov 26 — [toucan v0.23.0](https://github.com/lavallee/toucan/releases/tag/v0.23.0).** A tab left open across an upgrade used to keep running the old page, so new helpers failed in it with errors that didn't say why. Now each tab learns the server's build when it connects. After an upgrade it shows **toucan was updated · Reload**, and an agent's failed run in that tab names the cause. `toucan reload --all` reloads every open tab at once, headless pages included, and nothing is lost because the canvas is already saved. [Code](https://github.com/lavallee/toucan) · [Docs](https://lavallee.github.io/toucan/agents.html)

@@ -117,6 +117,8 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
 
 ## December 2026
 
+**Dec 3 — [somm v0.30.1](https://github.com/lavallee/somm/releases/tag/v0.30.1).** Codex workspace jobs now reject nonboolean network permissions before launch. Omitting the permission keeps network access off. This patch also refreshes bundled model prices. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
+
 **Dec 2 — [toucan v0.26.0](https://github.com/lavallee/toucan/releases/tag/v0.26.0).** Press **C** on selected shapes to start a comment, or change the shortcut in Appearance. Keep typing and working in your own view while an agent edits. **Show changes** jumps to the latest edit when you ask. Threads show whether the agent is working, needs your input, or has finished. **Bulk close** clears finished or inactive threads. [Code](https://github.com/lavallee/toucan) · [Docs](https://lavallee.github.io/toucan/tour.html#start-parallel-comment-threads)
 
 **Dec 2 — [Flip v0.28.0](https://github.com/lavallee/flip/releases/tag/v0.28.0).** New notebooks use Open Knowledge Format v0.3. Existing notebooks can keep their version, and `flip migrate --dry-run` previews an optional upgrade. The updated Flip site leads with installation, sample findings, and an upgrade guide. [Code](https://github.com/lavallee/flip) · [Docs](https://github.com/lavallee/flip/blob/v0.28.0/docs/okf-v03.md)

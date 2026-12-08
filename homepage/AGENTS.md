@@ -36,3 +36,11 @@ Open `ARTOO_REFERENCE.md` only when you need the full vendored class vocabulary,
 
 <!-- Yours. Everything below the marker above survives regeneration: the
      reader decision, house conventions, what this piece must not claim. -->
+
+### Editorial & layout conventions (Marc, 2026-12-08)
+
+- **No self-evident page furniture.** Do not explain what a changelog or release log is ("running log of open-source releases, newest first", "what grew, what changed, what got fixed", "each entry links to..."). Cut throat-clearing copy and hedging adjectives ("small open-source tools").
+- **Never use left-accent-stripe callout boxes** (`border-left: 3px solid ...`). Use flat, uniform borders.
+- **Value-proposition headings carry the scan.** Group headings in the catalog must be visually distinct and larger than tool names, stacked cleanly over their one-line subtitle.
+- **Keep repo names visually pure.** Place `Docs` / `Site` links at the end of the tool's description rather than beside the repo name, so scanning down the column reads cleanly as project names.
+- **Stack shell commands with copy buttons.** Never squeeze CLI install commands into narrow side-by-side columns that force horizontal scrolling; stack them full-width with a copy-to-clipboard button.

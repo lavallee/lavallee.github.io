@@ -7,8 +7,8 @@ description: A running log of open-source releases, newest first.
 ::: html #site-style
 <style>
   /* The release-log look, over the kit's article layout. Page chrome the old
-     design did not have: masthead, kicker, byline, contents, colophon. */
-  .article-masthead, .article-kicker, .article-byline, .toc, .article-colophon { display: none; }
+     design did not have: masthead, kicker, byline, contents, colophon, dek. */
+  .article-masthead, .article-kicker, .article-byline, .article-dek, .toc, .article-colophon { display: none; }
 
   /* The old palette: paper, ink, and the teal accent. */
   :root { --accent: #0f6b5c; --accent-strong: #0b4f43; }
@@ -23,58 +23,65 @@ description: A running log of open-source releases, newest first.
                  font: 400 1rem/1.65 var(--font-ui); color: var(--text);
                  background: var(--bg); }
 
-  /* Header: the old site-header — name, tagline, intro. */
-  .article-header { text-align: left; padding: 3.5rem 0 2rem; margin: 0 0 2rem;
+  /* Header: name only, tight rule beneath. */
+  .article-header { text-align: left; padding: 3rem 0 1.25rem; margin: 0 0 1.5rem;
                     border-bottom: 1px solid var(--border); }
-  .article-title { font: 700 1.75rem/1.2 var(--font-ui); letter-spacing: -0.01em;
-                   color: var(--text); margin: 0 0 0.5rem; }
-  .article-dek { font: 400 1.05rem/1.5 var(--font-ui); color: var(--muted); margin: 0; }
+  .article-title { font: 700 1.85rem/1.15 var(--font-ui); letter-spacing: -0.02em;
+                   color: var(--text); margin: 0; }
 
-  /* Section labels: the old month and group headers. */
+  /* Section labels: month headers in the release log. */
   main.article h2 { font: 500 0.85rem/1.2 var(--font-numeric); letter-spacing: 0.08em;
-                   text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 0.85rem; }
-  main.article h2:first-of-type { margin-top: 0.75rem; }
+                   text-transform: uppercase; color: var(--muted); margin: 2.75rem 0 0.85rem; }
 
-  /* Project catalog: 5 reader-job groups in a compact 2-column ledger grid. */
-  .catalog-group { margin: 0 0 1.75rem; }
-  .catalog-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem;
-                        padding-bottom: 0.45rem; margin-bottom: 0.75rem;
+  /* Project catalog: 5 value-proposition groups in a 2-column ledger grid. */
+  .catalog-group { margin: 2.25rem 0 0; }
+  .catalog-group:first-child { margin-top: 1.75rem; }
+  .catalog-group-head { padding-bottom: 0.6rem; margin-bottom: 1rem;
                         border-bottom: 1px solid var(--border); }
-  .catalog-group-head h3 { font: 600 0.95rem/1.3 var(--font-ui); color: var(--text); margin: 0; }
-  .catalog-group-head p { font: 400 0.875rem/1.4 var(--font-ui); color: var(--muted); margin: 0; }
+  .catalog-group-head h3 { font: 700 1.2rem/1.25 var(--font-ui); letter-spacing: -0.015em;
+                           color: var(--text); margin: 0 0 0.25rem; }
+  .catalog-group-head p { font: 400 0.925rem/1.45 var(--font-ui); color: var(--muted); margin: 0; }
 
   .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-                  gap: 0.85rem 1.75rem; }
-  @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 0.75rem; } }
+                  gap: 1.1rem 2rem; }
+  @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 0.95rem; } }
 
   .tool-item { min-width: 0; }
-  .tool-head { display: flex; align-items: baseline; gap: 0.45rem; margin-bottom: 0.15rem; }
-  .tool-name { font: 600 0.95rem/1.35 var(--font-ui); color: var(--accent); text-decoration: none; }
+  .tool-name { display: inline-block; font: 600 0.975rem/1.35 var(--font-ui);
+               color: var(--accent); text-decoration: none; margin-bottom: 0.15rem; }
   .tool-name:hover { color: var(--accent-strong); text-decoration: underline; }
-  .tool-docs { font: 500 0.75rem/1 var(--font-numeric); color: var(--muted);
-               text-decoration: none; }
-  .tool-docs:hover { color: var(--accent); text-decoration: underline; }
-  .tool-desc { font: 400 0.875rem/1.48 var(--font-ui); color: var(--text-2, var(--text)); margin: 0; }
-  .tool-ext { font: 400 0.78rem/1.45 var(--font-numeric); color: var(--muted); margin: 0.25rem 0 0; }
+  .tool-desc { font: 400 0.885rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0; }
+  .tool-inline-link { font: 500 0.82rem/1 var(--font-numeric); color: var(--muted);
+                      text-decoration: underline; text-decoration-color: var(--border-strong);
+                      white-space: nowrap; }
+  .tool-inline-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .tool-ext { font: 400 0.78rem/1.45 var(--font-numeric); color: var(--muted); margin: 0.3rem 0 0; }
   .tool-ext a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); }
   .tool-ext a:hover { color: var(--accent); text-decoration-color: var(--accent); }
 
-  /* Marketplace install callout. */
-  .marketplace-box { margin: 1.75rem 0 2.25rem; padding: 1rem 1.15rem;
+  /* Marketplace install block: flat uniform border, stacked commands with copy buttons. */
+  .marketplace-box { margin: 2.5rem 0 2.25rem; padding: 1.15rem 1.25rem;
                      background: var(--surface); border: 1px solid var(--border);
-                     border-left: 3px solid var(--accent); border-radius: 4px; }
-  .marketplace-box-title { font: 600 0.925rem/1.35 var(--font-ui); color: var(--text); margin: 0 0 0.3rem; }
-  .marketplace-box p { font: 400 0.875rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0 0 0.65rem; }
-  .marketplace-cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
-  .marketplace-cmds > div { min-width: 0; }
-  @media (max-width: 640px) { .marketplace-cmds { grid-template-columns: 1fr; } }
+                     border-radius: 6px; }
+  .marketplace-box-title { font: 600 1rem/1.3 var(--font-ui); color: var(--text); margin: 0 0 0.3rem; }
+  .marketplace-box p { font: 400 0.885rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0 0 0.85rem; }
+  .marketplace-cmds { display: flex; flex-direction: column; gap: 0.65rem; }
+  .marketplace-cmd-row { min-width: 0; }
   .marketplace-cmd-label { display: block; font: 500 0.72rem/1.2 var(--font-numeric);
                            text-transform: uppercase; letter-spacing: 0.06em;
-                           color: var(--muted); margin-bottom: 0.2rem; }
-  .marketplace-cmds code { display: block; font: 0.78rem/1.4 var(--font-numeric);
-                           background: var(--code-bg); padding: 0.35rem 0.55rem;
-                           border-radius: 4px; overflow-x: auto; max-width: 100%;
-                           box-sizing: border-box; white-space: nowrap; }
+                           color: var(--muted); margin-bottom: 0.25rem; }
+  .marketplace-cmd-bar { display: flex; align-items: center; gap: 0.5rem;
+                         background: var(--code-bg); border: 1px solid var(--border);
+                         border-radius: 4px; padding: 0.4rem 0.5rem 0.4rem 0.7rem; }
+  .marketplace-cmd-bar code { flex: 1 1 auto; min-width: 0; font: 0.82rem/1.45 var(--font-numeric);
+                              background: transparent; padding: 0; border-radius: 0;
+                              overflow-x: auto; white-space: nowrap; color: var(--text); }
+  .copy-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+              width: 1.75rem; height: 1.75rem; padding: 0; border: 1px solid transparent;
+              border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; }
+  .copy-btn:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
+  .copy-btn[data-copied="true"] { color: var(--accent); }
+  .copy-btn svg { width: 14px; height: 14px; display: block; }
 
   /* Log entries: bordered rows with a mono lead line. */
   main.article p:has(> strong:first-child) {
@@ -91,11 +98,7 @@ description: A running log of open-source releases, newest first.
 </style>
 :::
 
-I build small open-source tools for research, decision-making, journalism, and creative work with AI. This page records what ships from those projects: what grew, what changed, what got fixed. Each entry links to the code, the release, and the docs where they exist.
-
-Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), and [LinkedIn](https://www.linkedin.com/in/marclavallee). The current homes of the work are [Lyra Forge](https://www.lyra-forge.com) and [Lyra-TK](https://www.lyra-tk.com). [Jump to the release log ↓](#december-2026)
-
-## What these help you & your agents accomplish
+I build open-source tools for research, decision-making, journalism, and creative work with AI. Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), and [LinkedIn](https://www.linkedin.com/in/marclavallee); the studio lives at [Lyra Forge](https://www.lyra-forge.com) and [Lyra-TK](https://www.lyra-tk.com). [Release log ↓](#december-2026)
 
 ::: html #project-catalog
 <div class="catalog-group">
@@ -105,33 +108,22 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/toucan">toucan</a>
-        <a class="tool-docs" href="https://lavallee.github.io/toucan/">docs</a>
-      </div>
-      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you.</p>
+      <a class="tool-name" href="https://github.com/lavallee/toucan">toucan</a>
+      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you. <a class="tool-inline-link" href="https://lavallee.github.io/toucan/">Docs</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/toucan-source-daymark">toucan-source-daymark</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/leyline">leyline</a>
-      </div>
+      <a class="tool-name" href="https://github.com/lavallee/leyline">leyline</a>
       <p class="tool-desc">Shared working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity.</p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/artoo">artoo</a>
-        <a class="tool-docs" href="https://lavallee.github.io/artoo/">docs</a>
-      </div>
-      <p class="tool-desc">Self-contained HTML mini-sites that pair a presentation with the research behind it.</p>
+      <a class="tool-name" href="https://github.com/lavallee/artoo">artoo</a>
+      <p class="tool-desc">Self-contained HTML mini-sites that pair a presentation with the research behind it. <a class="tool-inline-link" href="https://lavallee.github.io/artoo/">Docs</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/artoo-mermaid">artoo-mermaid</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
-        <a class="tool-docs" href="https://lavallee.github.io/vizier/">docs</a>
-      </div>
-      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic.</p>
+      <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
+      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a></p>
     </div>
   </div>
 </div>
@@ -143,25 +135,17 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/flip">flip</a>
-        <a class="tool-docs" href="https://lavallee.github.io/flip/">docs</a>
-      </div>
-      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks.</p>
+      <a class="tool-name" href="https://github.com/lavallee/flip">flip</a>
+      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks. <a class="tool-inline-link" href="https://lavallee.github.io/flip/">Docs</a></p>
       <p class="tool-ext">extensions: <a href="https://github.com/lavallee/flip-documents">documents</a> · <a href="https://github.com/lavallee/flip-github">github</a> · <a href="https://github.com/lavallee/flip-papers">papers</a> · <a href="https://github.com/lavallee/flip-reddit">reddit</a> · <a href="https://github.com/lavallee/flip-youtube">youtube</a> · <a href="https://github.com/lavallee/flip-publication">publication</a> · <a href="https://github.com/lavallee/flip-research">research</a> · <a href="https://github.com/lavallee/flip-examples">examples</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/kickstand">kickstand</a>
-        <a class="tool-docs" href="https://kickstand.fyi/">site</a>
-      </div>
-      <p class="tool-desc">A shared reference for what people and agents have learned about public datasets.</p>
+      <a class="tool-name" href="https://github.com/lavallee/kickstand">kickstand</a>
+      <p class="tool-desc">A shared reference for what people and agents have learned about public datasets. <a class="tool-inline-link" href="https://kickstand.fyi/">Site</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/kickstand-directory">kickstand-directory</a> (<a href="https://kickstand.fyi/directory/">browse</a>)</p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/pallet">pallet</a>
-      </div>
+      <a class="tool-name" href="https://github.com/lavallee/pallet">pallet</a>
       <p class="tool-desc">Local-first dataset acquisition with custody: capture the bytes, shape a documented table, publish immutable hash-pinned releases.</p>
     </div>
   </div>
@@ -174,18 +158,12 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/daymark">daymark</a>
-        <a class="tool-docs" href="https://lavallee.github.io/daymark/">docs</a>
-      </div>
-      <p class="tool-desc">Tasks, plans, roadmaps, recurrence, and durable reminder state for people and their agents.</p>
+      <a class="tool-name" href="https://github.com/lavallee/daymark">daymark</a>
+      <p class="tool-desc">Tasks, plans, roadmaps, recurrence, and durable reminder state for people and their agents. <a class="tool-inline-link" href="https://lavallee.github.io/daymark/">Docs</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/eno">eno</a>
-        <a class="tool-docs" href="https://lavallee.github.io/eno/">docs</a>
-      </div>
-      <p class="tool-desc">Structural intelligence and gardening for your Obsidian vault — CLI, MCP, and HTTP.</p>
+      <a class="tool-name" href="https://github.com/lavallee/eno">eno</a>
+      <p class="tool-desc">Structural intelligence and gardening for your Obsidian vault — CLI, MCP, and HTTP. <a class="tool-inline-link" href="https://lavallee.github.io/eno/">Docs</a></p>
     </div>
   </div>
 </div>
@@ -197,18 +175,12 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/spindle">spindle</a>
-        <a class="tool-docs" href="https://lavallee.github.io/spindle/">docs</a>
-      </div>
-      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use.</p>
+      <a class="tool-name" href="https://github.com/lavallee/spindle">spindle</a>
+      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use. <a class="tool-inline-link" href="https://lavallee.github.io/spindle/">Docs</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/yoinker">yoinker</a>
-        <a class="tool-docs" href="https://lavallee.github.io/yoinker/">site</a>
-      </div>
-      <p class="tool-desc">Understand how an external tool works; yoink and track what transfers.</p>
+      <a class="tool-name" href="https://github.com/lavallee/yoinker">yoinker</a>
+      <p class="tool-desc">Understand how an external tool works; yoink and track what transfers. <a class="tool-inline-link" href="https://lavallee.github.io/yoinker/">Site</a></p>
     </div>
   </div>
 </div>
@@ -220,30 +192,19 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/somm">somm</a>
-        <a class="tool-docs" href="https://lavallee.github.io/somm/">docs</a>
-      </div>
-      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory.</p>
+      <a class="tool-name" href="https://github.com/lavallee/somm">somm</a>
+      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory. <a class="tool-inline-link" href="https://lavallee.github.io/somm/">Docs</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/gipper">gipper</a>
-        <a class="tool-docs" href="https://lavallee.github.io/gipper/">docs</a>
-      </div>
-      <p class="tool-desc">Run GPU jobs across cloud markets: estimates, collection, verified teardown, and a local ledger.</p>
+      <a class="tool-name" href="https://github.com/lavallee/gipper">gipper</a>
+      <p class="tool-desc">Run GPU jobs across cloud markets: estimates, collection, verified teardown, and a local ledger. <a class="tool-inline-link" href="https://lavallee.github.io/gipper/">Docs</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/milton">milton</a>
-        <a class="tool-docs" href="https://lavallee.github.io/milton/">docs</a>
-      </div>
-      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git.</p>
+      <a class="tool-name" href="https://github.com/lavallee/milton">milton</a>
+      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git. <a class="tool-inline-link" href="https://lavallee.github.io/milton/">Docs</a></p>
     </div>
     <div class="tool-item">
-      <div class="tool-head">
-        <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
-      </div>
+      <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
       <p class="tool-desc">A contract for portable, versioned operational components.</p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/chipsocket">chipsocket</a></p>
     </div>
@@ -252,18 +213,49 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
 
 <div class="marketplace-box">
   <p class="marketplace-box-title">Install in Claude Code or Codex</p>
-  <p>The <a href="https://github.com/lyra-forge/marketplace">Lyra Forge plugin marketplace</a> bundles skills and plugins for these tools so you can add the catalog once and install only what you want inside your harness.</p>
+  <p>Add the <a href="https://github.com/lyra-forge/marketplace">Lyra Forge plugin marketplace</a> once, then install whichever tools you want inside your harness.</p>
   <div class="marketplace-cmds">
-    <div>
+    <div class="marketplace-cmd-row">
       <span class="marketplace-cmd-label">Claude Code</span>
-      <code>/plugin marketplace add lyra-forge/marketplace</code>
+      <div class="marketplace-cmd-bar">
+        <code>/plugin marketplace add lyra-forge/marketplace</code>
+        <button class="copy-btn" type="button" aria-label="Copy Claude Code command" data-copy="/plugin marketplace add lyra-forge/marketplace">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>
+        </button>
+      </div>
     </div>
-    <div>
+    <div class="marketplace-cmd-row">
       <span class="marketplace-cmd-label">Codex</span>
-      <code>codex plugin marketplace add lyra-forge/marketplace</code>
+      <div class="marketplace-cmd-bar">
+        <code>codex plugin marketplace add lyra-forge/marketplace</code>
+        <button class="copy-btn" type="button" aria-label="Copy Codex command" data-copy="codex plugin marketplace add lyra-forge/marketplace">
+          <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>
+        </button>
+      </div>
     </div>
   </div>
 </div>
+
+<script>
+  (function () {
+    var copyIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 5.5V3.5a1 1 0 0 0-1-1h-6a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2"/></svg>';
+    var checkIcon = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 8.5l3 3 6-6.5"/></svg>';
+    document.querySelectorAll('.copy-btn[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.getAttribute('data-copy');
+        if (!text || !navigator.clipboard) return;
+        navigator.clipboard.writeText(text).then(function () {
+          btn.setAttribute('data-copied', 'true');
+          btn.innerHTML = checkIcon;
+          setTimeout(function () {
+            btn.removeAttribute('data-copied');
+            btn.innerHTML = copyIcon;
+          }, 1600);
+        });
+      });
+    });
+  })();
+</script>
 :::
 
 ## December 2026

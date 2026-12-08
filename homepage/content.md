@@ -18,8 +18,8 @@ description: A running log of open-source releases, newest first.
             --code-bg: #1e222a; --accent: #57c3ab; --accent-strong: #7fd4c0; }
   }
 
-  /* One centered column, the old .wrap. */
-  main.article { display: block; max-width: 46rem; margin: 0 auto; padding: 0 1.25rem 3rem;
+  /* One centered column, slightly wider for the 2-column project catalog. */
+  main.article { display: block; max-width: 52rem; margin: 0 auto; padding: 0 1.25rem 3rem;
                  font: 400 1rem/1.65 var(--font-ui); color: var(--text);
                  background: var(--bg); }
 
@@ -31,15 +31,50 @@ description: A running log of open-source releases, newest first.
   .article-dek { font: 400 1.05rem/1.5 var(--font-ui); color: var(--muted); margin: 0; }
 
   /* Section labels: the old month and group headers. */
-  main.article h2 { font: 500 0.85rem/1 var(--font-numeric); letter-spacing: 0.08em;
-                   text-transform: uppercase; color: var(--muted); margin: 2.25rem 0 0.75rem; }
+  main.article h2 { font: 500 0.85rem/1.2 var(--font-numeric); letter-spacing: 0.08em;
+                   text-transform: uppercase; color: var(--muted); margin: 2.5rem 0 0.85rem; }
   main.article h2:first-of-type { margin-top: 0.75rem; }
 
-  /* Project rows. */
-  main.article ul { list-style: none; padding: 0; margin: 0 0 1.5rem; }
-  main.article li { padding: 0.3rem 0; font-size: 0.925rem; }
-  main.article li a { color: var(--accent); }
-  main.article li a:hover { color: var(--accent-strong); }
+  /* Project catalog: 5 reader-job groups in a compact 2-column ledger grid. */
+  .catalog-group { margin: 0 0 1.75rem; }
+  .catalog-group-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem;
+                        padding-bottom: 0.45rem; margin-bottom: 0.75rem;
+                        border-bottom: 1px solid var(--border); }
+  .catalog-group-head h3 { font: 600 0.95rem/1.3 var(--font-ui); color: var(--text); margin: 0; }
+  .catalog-group-head p { font: 400 0.875rem/1.4 var(--font-ui); color: var(--muted); margin: 0; }
+
+  .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+                  gap: 0.85rem 1.75rem; }
+  @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 0.75rem; } }
+
+  .tool-item { min-width: 0; }
+  .tool-head { display: flex; align-items: baseline; gap: 0.45rem; margin-bottom: 0.15rem; }
+  .tool-name { font: 600 0.95rem/1.35 var(--font-ui); color: var(--accent); text-decoration: none; }
+  .tool-name:hover { color: var(--accent-strong); text-decoration: underline; }
+  .tool-docs { font: 500 0.75rem/1 var(--font-numeric); color: var(--muted);
+               text-decoration: none; }
+  .tool-docs:hover { color: var(--accent); text-decoration: underline; }
+  .tool-desc { font: 400 0.875rem/1.48 var(--font-ui); color: var(--text-2, var(--text)); margin: 0; }
+  .tool-ext { font: 400 0.78rem/1.45 var(--font-numeric); color: var(--muted); margin: 0.25rem 0 0; }
+  .tool-ext a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); }
+  .tool-ext a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+
+  /* Marketplace install callout. */
+  .marketplace-box { margin: 1.75rem 0 2.25rem; padding: 1rem 1.15rem;
+                     background: var(--surface); border: 1px solid var(--border);
+                     border-left: 3px solid var(--accent); border-radius: 4px; }
+  .marketplace-box-title { font: 600 0.925rem/1.35 var(--font-ui); color: var(--text); margin: 0 0 0.3rem; }
+  .marketplace-box p { font: 400 0.875rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0 0 0.65rem; }
+  .marketplace-cmds { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.5rem 1rem; }
+  .marketplace-cmds > div { min-width: 0; }
+  @media (max-width: 640px) { .marketplace-cmds { grid-template-columns: 1fr; } }
+  .marketplace-cmd-label { display: block; font: 500 0.72rem/1.2 var(--font-numeric);
+                           text-transform: uppercase; letter-spacing: 0.06em;
+                           color: var(--muted); margin-bottom: 0.2rem; }
+  .marketplace-cmds code { display: block; font: 0.78rem/1.4 var(--font-numeric);
+                           background: var(--code-bg); padding: 0.35rem 0.55rem;
+                           border-radius: 4px; overflow-x: auto; max-width: 100%;
+                           box-sizing: border-box; white-space: nowrap; }
 
   /* Log entries: bordered rows with a mono lead line. */
   main.article p:has(> strong:first-child) {
@@ -58,64 +93,212 @@ description: A running log of open-source releases, newest first.
 
 I build small open-source tools for research, decision-making, journalism, and creative work with AI. This page records what ships from those projects: what grew, what changed, what got fixed. Each entry links to the code, the release, and the docs where they exist.
 
-Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), and [LinkedIn](https://www.linkedin.com/in/marclavallee). The current homes of the work are [Lyra Forge](https://www.lyra-forge.com) and [Lyra-TK](https://www.lyra-tk.com).
+Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), and [LinkedIn](https://www.linkedin.com/in/marclavallee). The current homes of the work are [Lyra Forge](https://www.lyra-forge.com) and [Lyra-TK](https://www.lyra-tk.com). [Jump to the release log ↓](#december-2026)
 
-## Research & evidence
+## What these help you & your agents accomplish
 
-- [flip](https://github.com/lavallee/flip) ([docs](https://lavallee.github.io/flip/)) — Format and tooling for agent-driven research notebooks.
-- [flip-documents](https://github.com/lavallee/flip-documents) — Original document capture and conversion for Flip notebooks.
-- [flip-github](https://github.com/lavallee/flip-github) — Complete GitHub issue, PR, and Discussion capture for Flip notebooks.
-- [flip-papers](https://github.com/lavallee/flip-papers) — Exact DOI and arXiv evidence capture for Flip notebooks.
-- [flip-publication](https://github.com/lavallee/flip-publication) — Editorial handoff workflow and templates for Flip notebooks.
-- [flip-reddit](https://github.com/lavallee/flip-reddit) — Reddit thread evidence with original Atom custody and a Flip adapter.
-- [flip-youtube](https://github.com/lavallee/flip-youtube) — Timestamped caption and ASR evidence for Flip notebooks.
-- [flip-examples](https://github.com/lavallee/flip-examples) — Real, browsable flip notebooks.
-- [flip-research](https://github.com/lavallee/flip-research) — A small default for flip's research role: web search, a plain page fetcher, and an optional model — public pieces only.
-- [ergo](https://github.com/lavallee/ergo) — Dataset documentation with structured, code-linked known-issue registries.
-- [ergo-directory](https://github.com/lavallee/ergo-directory) — An index of published ergo data pages, clustered by subject.
-- [pallet](https://github.com/lavallee/pallet) — Local-first dataset acquisition with custody: capture the bytes, shape a documented table, publish immutable releases pinned by hash.
+::: html #project-catalog
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Collaborate with agents</h3>
+    <p>Shared canvases, artifacts, and visualizations you and your agents edit together.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/toucan">toucan</a>
+        <a class="tool-docs" href="https://lavallee.github.io/toucan/">docs</a>
+      </div>
+      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you.</p>
+      <p class="tool-ext">companion: <a href="https://github.com/lavallee/toucan-source-daymark">toucan-source-daymark</a></p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/leyline">leyline</a>
+      </div>
+      <p class="tool-desc">Shared working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/artoo">artoo</a>
+        <a class="tool-docs" href="https://lavallee.github.io/artoo/">docs</a>
+      </div>
+      <p class="tool-desc">Self-contained HTML mini-sites that pair a presentation with the research behind it.</p>
+      <p class="tool-ext">companion: <a href="https://github.com/lavallee/artoo-mermaid">artoo-mermaid</a></p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
+        <a class="tool-docs" href="https://lavallee.github.io/vizier/">docs</a>
+      </div>
+      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic.</p>
+    </div>
+  </div>
+</div>
 
-## Knowledge & commitments
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Do better research &amp; work with data</h3>
+    <p>Gather verifiable evidence, navigate dataset pitfalls, and ship hash-pinned tables.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/flip">flip</a>
+        <a class="tool-docs" href="https://lavallee.github.io/flip/">docs</a>
+      </div>
+      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks.</p>
+      <p class="tool-ext">extensions: <a href="https://github.com/lavallee/flip-documents">documents</a> · <a href="https://github.com/lavallee/flip-github">github</a> · <a href="https://github.com/lavallee/flip-papers">papers</a> · <a href="https://github.com/lavallee/flip-reddit">reddit</a> · <a href="https://github.com/lavallee/flip-youtube">youtube</a> · <a href="https://github.com/lavallee/flip-publication">publication</a> · <a href="https://github.com/lavallee/flip-research">research</a> · <a href="https://github.com/lavallee/flip-examples">examples</a></p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/kickstand">kickstand</a>
+        <a class="tool-docs" href="https://kickstand.fyi/">site</a>
+      </div>
+      <p class="tool-desc">A shared reference for what people and agents have learned about public datasets.</p>
+      <p class="tool-ext">companion: <a href="https://github.com/lavallee/kickstand-directory">kickstand-directory</a> (<a href="https://kickstand.fyi/directory/">browse</a>)</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/pallet">pallet</a>
+      </div>
+      <p class="tool-desc">Local-first dataset acquisition with custody: capture the bytes, shape a documented table, publish immutable hash-pinned releases.</p>
+    </div>
+  </div>
+</div>
 
-- [eno](https://github.com/lavallee/eno) ([docs](https://lavallee.github.io/eno/)) — Structural intelligence and gardening for your Obsidian vault — CLI, MCP, and HTTP.
-- [daymark](https://github.com/lavallee/daymark) — Tasks, plans, recurrence, and durable reminder state for people and their agents.
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Track work &amp; internal knowledge</h3>
+    <p>Keep your agents aligned with your commitments, plans, and vault.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/daymark">daymark</a>
+        <a class="tool-docs" href="https://lavallee.github.io/daymark/">docs</a>
+      </div>
+      <p class="tool-desc">Tasks, plans, roadmaps, recurrence, and durable reminder state for people and their agents.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/eno">eno</a>
+        <a class="tool-docs" href="https://lavallee.github.io/eno/">docs</a>
+      </div>
+      <p class="tool-desc">Structural intelligence and gardening for your Obsidian vault — CLI, MCP, and HTTP.</p>
+    </div>
+  </div>
+</div>
 
-## AI infrastructure & operations
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Manage &amp; transfer agent skills</h3>
+    <p>Choose, evaluate, and hand over skills — and borrow what transfers.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/spindle">spindle</a>
+        <a class="tool-docs" href="https://lavallee.github.io/spindle/">docs</a>
+      </div>
+      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/yoinker">yoinker</a>
+        <a class="tool-docs" href="https://lavallee.github.io/yoinker/">site</a>
+      </div>
+      <p class="tool-desc">Understand how an external tool works; yoink and track what transfers.</p>
+    </div>
+  </div>
+</div>
 
-- [somm](https://github.com/lavallee/somm) ([docs](https://lavallee.github.io/somm/)) — LLM call management and optimization: telemetry, routing, model memory.
-- [gipper](https://github.com/lavallee/gipper) ([docs](https://lavallee.github.io/gipper/)) — Run GPU jobs across cloud markets: estimates, collection, verified teardown, a local ledger.
-- [chip](https://github.com/lavallee/chip) — A contract for portable, versioned operational components.
-- [chipsocket](https://github.com/lavallee/chipsocket) — The socket runner for chip, and its minimal second host.
-- [milton](https://github.com/lavallee/milton) — Graded, typed findings over agent exhaust — sessions, receipts, ledgers, git.
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Run AI infrastructure &amp; operations</h3>
+    <p>Route models, track spend and quotas, run GPUs, and audit what agents actually did.</p>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/somm">somm</a>
+        <a class="tool-docs" href="https://lavallee.github.io/somm/">docs</a>
+      </div>
+      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/gipper">gipper</a>
+        <a class="tool-docs" href="https://lavallee.github.io/gipper/">docs</a>
+      </div>
+      <p class="tool-desc">Run GPU jobs across cloud markets: estimates, collection, verified teardown, and a local ledger.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/milton">milton</a>
+        <a class="tool-docs" href="https://lavallee.github.io/milton/">docs</a>
+      </div>
+      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git.</p>
+    </div>
+    <div class="tool-item">
+      <div class="tool-head">
+        <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
+      </div>
+      <p class="tool-desc">A contract for portable, versioned operational components.</p>
+      <p class="tool-ext">companion: <a href="https://github.com/lavallee/chipsocket">chipsocket</a></p>
+    </div>
+  </div>
+</div>
 
-## Agent tooling
-
-- [spindle](https://github.com/lavallee/spindle) ([docs](https://lavallee.github.io/spindle/)) — Choose, hand over, and track the skills coding agents use.
-- [cub](https://github.com/lavallee/cub) — A CLI for Ralph + Beads-style development with harnesses like Claude Code and Codex.
-- [yoinker](https://github.com/lavallee/yoinker) — Understand how it works; yoink what transfers.
-
-## Publishing & visualization
-
-- [artoo](https://github.com/lavallee/artoo) ([docs](https://lavallee.github.io/artoo/)) — Self-contained HTML mini-sites that pair a presentation with the research behind it.
-- [artoo-mermaid](https://github.com/lavallee/artoo-mermaid) — Pinned Mermaid diagrams vendored offline into artoo artifacts.
-- [vizier](https://github.com/lavallee/vizier) ([docs](https://lavallee.github.io/vizier/)) — Generate and critique journalistic data visualizations.
-- [des](https://github.com/lavallee/des) ([docs](https://lavallee.github.io/des/)) — Lyra design system.
-- [datasette-dossier](https://github.com/lavallee/datasette-dossier) — Entity-centered, host-themeable dossier views for Datasette.
-
-## Shared surfaces for people and agents
-
-- [toucan](https://github.com/lavallee/toucan) ([docs](https://lavallee.github.io/toucan/)) — An infinite canvas you edit by hand while your agents edit it beside you.
-- [toucan-source-daymark](https://github.com/lavallee/toucan-source-daymark) — A Daymark project as a toucan plan source: boards, gantts and tables that write back.
-- [leyline](https://github.com/lavallee/leyline) — The working parts of tools where people and coding agents share a document: chat panel, agent providers, conversations, routines, history, proposals, activity, threads.
-- [backfield-client-sdk](https://github.com/lavallee/backfield-client-sdk) — Python SDK + light ADK for backfield.net (zero deps).
-
-## Utilities & experiments
-
-- [oura-cli](https://github.com/lavallee/oura-cli) — Python CLI for the Oura API v2.
-- [wheelhouse](https://github.com/lavallee/wheelhouse) — A shared template for internal admin tools: a running admin, copy-and-sync parts, and a Starlette backend contract.
-- [llm-bingo](https://github.com/lavallee/llm-bingo) — Bingo for LLM-isms, scored against your own transcripts.
+<div class="marketplace-box">
+  <p class="marketplace-box-title">Install in Claude Code or Codex</p>
+  <p>The <a href="https://github.com/lyra-forge/marketplace">Lyra Forge plugin marketplace</a> bundles skills and plugins for these tools so you can add the catalog once and install only what you want inside your harness.</p>
+  <div class="marketplace-cmds">
+    <div>
+      <span class="marketplace-cmd-label">Claude Code</span>
+      <code>/plugin marketplace add lyra-forge/marketplace</code>
+    </div>
+    <div>
+      <span class="marketplace-cmd-label">Codex</span>
+      <code>codex plugin marketplace add lyra-forge/marketplace</code>
+    </div>
+  </div>
+</div>
+:::
 
 ## December 2026
+
+**Dec 8 — [daymark v0.11.0](https://github.com/lavallee/daymark/releases/tag/v0.11.0).** Adds a `product` management preset with parked `triage`, `backlog`, and `icebox` stages so incoming features, bugs, pitches, and research stay out of `ready` and `Today`, alongside active stages (`shaping`, `ready`, `building`, `review`, `shipped`, `dropped`) and `horizon`, `appetite`, `impact`, `area`, and `source` fields. New verbs cover the loop: `daymark intake` captures straight into `triage`, `daymark triage` disposes items in one step, and `daymark roadmap PROJECT` (also via MCP `daymark_view`) renders the triage queue, Now/Next/Later/Icebox/Shipped lanes, initiatives, releases, and health counts. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 7 — [yoinker v0.5.0](https://github.com/lavallee/yoinker/releases/tag/v0.5.0).** Adds an optional `transfers` array to the `yoinker.assessment/v1` record header and `record.py transfers PATH... [--write]` to track concrete transfers alongside an assessment. [Code](https://github.com/lavallee/yoinker) · [Site](https://lavallee.github.io/yoinker/)
+
+**Dec 7 — [daymark v0.10.0](https://github.com/lavallee/daymark/releases/tag/v0.10.0).** Personal planning overlays (`daymark overlay set|list|clear`) keep per-actor private `planned`, `focus`, and `note` state separate from shared tasks. Projects gain optional per-project roles (`owner`, `editor`, `viewer`) via `daymark project share|unshare|members`, and `daymark sync pull --since CURSOR` / `push` add conflict-aware incremental multi-machine sync that surfaces per-entity version conflicts instead of silently overwriting diverged edits. Ready `answer` commitments in workspace `rev` now surface in `inbox --for PERSON`. No schema change (stays on schema 7). [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 7 — [spindle v0.11.0](https://github.com/lavallee/spindle/releases/tag/v0.11.0).** Adds a reusable isolated-worktree ablation runner (`spindle eval matrix run-case`). [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 7 — [daymark v0.9.0](https://github.com/lavallee/daymark/releases/tag/v0.9.0).** One-way schema upgrade (schema 6 → 7; back up with `daymark backup` before opening). Adds an actor directory (`daymark actor add|list`) with separate accountable assignee vs. delegate (`--delegate`), derived `whose_move`, and alias-aware resolution; core work fields for actual duration, `parked` status, structured waiting/nudge tracking, and daily capacity records (`daymark day`); typed asks, revocable standing grants (`daymark grant`, `answer --make-standing`), propose-only policies, and backward-dated preparation proposals (`daymark prepare`); opening/close/maintenance rituals; and `daymark inbox --all-workspaces`. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 7 — [daymark v0.8.3](https://github.com/lavallee/daymark/releases/tag/v0.8.3).** Surfaces ready person-move tasks for their assignee or project lead in the inbox and digest with stable `t:WORKSPACE:TASK` keys, and adds a messaging-only authenticated HTTP listener, participant inbox/sent views, durable conversation receipts, and the `message` CLI without a schema migration. Also constrains the optional HTTP service's OpenTelemetry API version for compatibility with FastAPI. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 7 — [spindle v0.10.0](https://github.com/lavallee/spindle/releases/tag/v0.10.0).** Adds `opencode` and `antigravity` as rules-only `spindle house` targets. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 6 — [somm v0.31.1](https://github.com/lavallee/somm/releases/tag/v0.31.1).** Pruned `somm-skill`'s `SKILL.md` by 59% (23.3 KB to 9.5 KB) while keeping 1.000 train and held-out scores, added a Ruff `TID251` (`banned-api`) snippet so downstream repos can ban raw provider SDKs in CI, removed a stale candidate snapshot, and upgraded `filelock` to `4.3.3` to clear `pip-audit` CVEs. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
+
+**Dec 6 — [spindle v0.9.0](https://github.com/lavallee/spindle/releases/tag/v0.9.0).** Adds distillation and audit tooling: `spindle eval distill inventory` for repo-wide unstructured prose inventories, `blind-diff` for deterministic blinded diff/artifact sanitization, and `audit-reads` for transcript file-read and leak audits (plus `opened_files` aggregation in minimalism receipts). The distillation gate now clusters standard errors by case (CR1) when 5+ cases are present. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 5 — [somm v0.31.0](https://github.com/lavallee/somm/releases/tag/v0.31.0).** Live quota windows: `somm plans --refresh-codex` reads the active Codex login's quota with seat attestation, while Claude Code subscription windows and Fab Claude receipts bind to the active seat via account-scoped keys. Ollama gains per-model residency (`ollama_keep_alive_by_model`), native phase timings in `routing_json`, and per-request embedding timeouts (`SommInputTooLong` on context-length rejections). OpenRouter moves reasoning settings into its native `reasoning` object, and `somm_core.config.load(..., allow_unbound_registry=False)` restricts workspace writers to existing bindings. Schema moves to 31. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
+
+**Dec 5 — [spindle v0.8.1–v0.8.3](https://github.com/lavallee/spindle/releases).** Evaluation statistics and freshness fixes. [v0.8.1](https://github.com/lavallee/spindle/releases/tag/v0.8.1) fixes `spindle lab freshness --max-age-days 0` so it flags every evaluated crutch instead of falling back to defaults. [v0.8.2](https://github.com/lavallee/spindle/releases/tag/v0.8.2) adds `repeats` to eval manifests, paired statistics (`paired_mean_delta`, SE, one-sided 95% bounds), and opt-in `decision = "lower-bound"` promotion and regression gates. [v0.8.3](https://github.com/lavallee/spindle/releases/tag/v0.8.3) clusters split standard errors by case (CR1) when a split has 5+ cases so correlated repeats do not produce optimistic bounds. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 4 — [spindle v0.8.0](https://github.com/lavallee/spindle/releases/tag/v0.8.0).** Automated blend promotion (`spindle lab promote`): runs the candidate's paired held-out evaluation, promotes on pass via `borrow` or `adopt`, runs a post-promotion regression check, and rolls back automatically on failure — while holding any candidate that touches a `boundary` house rule for its named owner. Adds model profiles (`spindle.model-profile/v1`), retest triggers (`spindle lab models check` and `retest run`), and `spindle lab freshness`. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 4 — [spindle v0.7.0](https://github.com/lavallee/spindle/releases/tag/v0.7.0).** Adds `spindle receipts` (`spindle-lab receipts`): a read-only join across job runner records, per-host `spindle house status` (locally or over SSH), and `usage.jsonl` outcomes. Reports coverage per host and harness, success/failure rates, verdicts, cost, and observation gaps under `spindle.receipts/v1`. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 4 — [spindle v0.6.0](https://github.com/lavallee/spindle/releases/tag/v0.6.0).** Splits the selector, control plane, and lab into separately runnable CLIs (`spindle-select`, `spindle-ctl`, `spindle-lab`), publishes JSON Schemas for Spindle records (`spindle schema`), adds `spindle house init` and `spindle blend`, and makes `spindle report` idempotent. Breaking: turns the judge into a contract (`spindle-judge-<name>` or built-in `somm`, defaulting to lexical) and removes the old hosted judge. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 4 — [spindle v0.5.0](https://github.com/lavallee/spindle/releases/tag/v0.5.0).** Adds Pi and oh-my-pi as rules-only `spindle house setup` targets, extends `spindle house status --json` to track hand-written text around the house block, and rewrites the documentation around the house, catalog, and per-task selection. Breaking: archives the old `broker`, `gate`, `ingest`, `scout`, `fleet`, and `acquisitions` subcommands out of the open core. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
+
+**Dec 4 — [yoinker v0.4.0](https://github.com/lavallee/yoinker/releases/tag/v0.4.0).** Adds machine-readable record headers, JSON Schemas for leads and assessments, and `record.py` commands (`validate`, `migrate`, `set`, `link-lead`, `reopen`). The paired held-out evaluation has not been run for this release. [Code](https://github.com/lavallee/yoinker) · [Site](https://lavallee.github.io/yoinker/)
 
 **Dec 3 — [somm v0.30.1](https://github.com/lavallee/somm/releases/tag/v0.30.1).** Codex workspace jobs now reject nonboolean network permissions before launch. Omitting the permission keeps network access off. This patch also refreshes bundled model prices. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
 
@@ -130,6 +313,10 @@ Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), a
 **Nov 26 — [toucan v0.23.0](https://github.com/lavallee/toucan/releases/tag/v0.23.0).** A tab left open across an upgrade used to keep running the old page, so new helpers failed in it with errors that didn't say why. Now each tab learns the server's build when it connects. After an upgrade it shows **toucan was updated · Reload**, and an agent's failed run in that tab names the cause. `toucan reload --all` reloads every open tab at once, headless pages included, and nothing is lost because the canvas is already saved. [Code](https://github.com/lavallee/toucan) · [Docs](https://lavallee.github.io/toucan/agents.html)
 
 **Nov 26 — [toucan v0.22.1](https://github.com/lavallee/toucan/releases/tag/v0.22.1).** The canvas in the chat. `toucan mcp` is now an MCP App: in a host that shows them, such as Claude, an agent that opens or draws a canvas puts a live view of it in the conversation. When you rename a box in toucan, the picture in the chat updates within a couple of seconds, and the agent hears what you changed with its next call. The view has no network access of its own. It gets pictures through the host, so it works with the local stdio server and never sees the server's token. Also in this release: renditions, which are named, published pictures of part of a canvas that a document can include, and the Letterpress and Admiralty palettes. (0.22.0 was tagged but not published.) [Code](https://github.com/lavallee/toucan) · [Docs](https://lavallee.github.io/toucan/quickstart.html#the-canvas-in-the-chat)
+
+**Nov 25 — [daymark v0.8.2](https://github.com/lavallee/daymark/releases/tag/v0.8.2).** Guarded question answers: pass the inbox question key to `daymark answer --if-question KEY` (or `question_key` in MCP) so an answer from an earlier inbox read conflicts if a replacement question is now open, while retrying an identical answer with the same operation ID returns its original receipt. No schema change. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Nov 25 — [somm v0.30.0](https://github.com/lavallee/somm/releases/tag/v0.30.0).** Ollama now resumes conversations after tool calls in the standard Somm history format and preserves function names on parallel out-of-order tool results. Adds a lightweight plan-window projection for routing and improves harness token accounting, streaming input estimates, and evaluation evidence handling. All six Somm distributions share version 0.30.0. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
 
 **Nov 24 — [flip v0.27.0](https://github.com/lavallee/flip/releases/tag/v0.27.0).** Passage pins on any held source. `flip source passage pin` records the exact words a claim rests on — a quote or a line range, with the SHA-256 of the pinned words and of the copy they were read from, and which copy that was: the raw bytes or the extraction that produced them. A quote that is not in the held copy names its nearest match; `unpin` is refused while a claim cites the pin; a label whose words moved in a re-extraction can be re-anchored. Claims cite pins as `--source A3§label`, and doctor's excerpt checks now cover every source with held text. A recorded `--basis` on claim verification names the written rule a record was made under. [Code](https://github.com/lavallee/flip) · [Docs](https://lavallee.github.io/flip/)
 

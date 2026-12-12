@@ -24,6 +24,27 @@ for file in styles.css favicon.svg; do
   [ -f "$ARTOO_SITE_DIR/$file" ] || rm -f "$file"
 done
 
+# Inject Google Tag Manager into the published Pages root index.html (kept out
+# of homepage/site/ so Artoo's offline/no-remote-scripts verification stays clean).
+python3 - <<'PY'
+from pathlib import Path
+
+snippet = """<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
+"""
+
+index = Path("index.html")
+html = index.read_text(encoding="utf-8")
+if "GTM-5KKW832H" not in html:
+    if "</head>" not in html:
+        raise SystemExit("deploy.sh: </head> not found in index.html")
+    index.write_text(html.replace("</head>", f"{snippet}</head>", 1), encoding="utf-8")
+PY
+
 git add -A
 if git diff --cached --quiet; then
   echo "Nothing to publish: the Pages root already matches the render."

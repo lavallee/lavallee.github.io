@@ -10,6 +10,7 @@
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
 <link rel="stylesheet" href="lib/artoo-kit/article.css">
 <link rel="stylesheet" href="lib/artoo-kit/components.css">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
 <script>
   window.dataLayer = window.dataLayer || [];
@@ -46,98 +47,319 @@
       <li><a href="#january-2026">January 2026</a></li>
   </ol></nav>
 <style id="site-style" data-block="html" data-src="content.md:7">
-  /* The release-log look, over the kit's article layout. Page chrome the old
-     design did not have: masthead, kicker, byline, contents, colophon, dek. */
-  .article-masthead, .article-kicker, .article-byline, .article-dek, .toc, .article-colophon { display: none; }
+  /* A2 Admiralty (day) + A3 Night Watch (dark) — unified with all 10 Tier 1 OSS sites.
+     Hide Artoo article chrome replaced by the Admiralty header & Night Watch footer. */
+  .article-masthead, .article-kicker, .article-byline, .article-dek, .toc, .article-colophon, .article-header { display: none; }
 
-  /* The old palette: paper, ink, and the teal accent. */
-  :root { --accent: #0f6b5c; --accent-strong: #0b4f43; }
-  @media (prefers-color-scheme: dark) {
-    :root { --bg: #16191e; --surface: #1c2027; --text: #d9dee5; --text-2: #c4cbd6;
-            --muted: #97a1af; --border: #2b303a; --border-strong: #3a4150;
-            --code-bg: #1e222a; --accent: #57c3ab; --accent-strong: #7fd4c0; }
+  :root {
+    --navy: #0f2a4a;
+    --night: #0b1e36;
+    --watch: #13294a;
+    --white: #f4f7f8;
+    --paper-hi: #ffffff;
+    --shallows: #cfe4ee;
+    --sounding: #6f8fb2;
+    --mist: #a9bdd4;
+    --ink-2: #3d5674;
+    --rule-l: #c9d6e0;
+    --rule-d: #2a4568;
+    --magenta: #c2266f;
+    --magenta-strong: #a61e5d;
+    --magenta-d: #f06aa8;
+    --magenta-d-strong: #f58cbb;
+
+    --bg: var(--white);
+    --surface: var(--paper-hi);
+    --text: var(--navy);
+    --text-2: var(--ink-2);
+    --muted: var(--ink-2);
+    --border: var(--rule-l);
+    --border-strong: #9eb4c7;
+    --code-bg: var(--night);
+    --code-fg: var(--white);
+    --accent: var(--magenta);
+    --accent-strong: var(--magenta-strong);
+
+    --display: "Instrument Serif", "Iowan Old Style", Palatino, Georgia, serif;
+    --font-ui: "Source Sans 3", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-numeric: "Fragment Mono", ui-monospace, "SF Mono", "Cascadia Code", Menlo, Consolas, monospace;
+    color-scheme: light;
   }
 
-  /* One centered column, slightly wider for the 2-column project catalog. */
-  main.article { display: block; max-width: 52rem; margin: 0 auto; padding: 0 1.25rem 3rem;
+  [data-theme="dark"] {
+    --bg: var(--night);
+    --surface: var(--watch);
+    --text: var(--white);
+    --text-2: var(--mist);
+    --muted: var(--mist);
+    --border: var(--rule-d);
+    --border-strong: var(--sounding);
+    --code-bg: #071425;
+    --code-fg: var(--white);
+    --accent: var(--magenta-d);
+    --accent-strong: var(--magenta-d-strong);
+    color-scheme: dark;
+  }
+
+  html, body { background: var(--bg); color: var(--text); margin: 0; padding: 0; }
+
+  /* Full-bleed Admiralty Chart Navy hero band breaking out of main.article */
+  .adm-hub-hero {
+    background: var(--navy);
+    color: var(--white);
+    border-bottom: 1px solid var(--rule-d);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-bottom: 2.25rem;
+  }
+  .adm-hub-inner {
+    max-width: 56rem;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+  }
+  .adm-hub-nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 1.15rem 0;
+    border-bottom: 1px solid var(--rule-d);
+    flex-wrap: wrap;
+  }
+  .adm-hub-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    color: var(--white) !important;
+    text-decoration: none !important;
+    font: 400 1.6rem/1 var(--display);
+  }
+  .adm-hub-links {
+    display: flex;
+    align-items: center;
+    gap: 1.15rem;
+    flex-wrap: wrap;
+    font: 400 0.875rem/1.2 var(--font-ui);
+  }
+  .adm-hub-links a {
+    color: var(--mist) !important;
+    text-decoration: none !important;
+  }
+  .adm-hub-links a:hover {
+    color: var(--white) !important;
+    text-decoration: underline !important;
+  }
+  .adm-hub-theme {
+    background: transparent;
+    color: var(--mist);
+    border: 1px solid var(--rule-d);
+    border-radius: 4px;
+    padding: 0.3rem 0.6rem;
+    font: 500 0.75rem/1.2 var(--font-numeric);
+    cursor: pointer;
+  }
+  .adm-hub-theme:hover { color: var(--white); border-color: var(--sounding); }
+  .adm-hub-body {
+    padding: 2.5rem 0 2.75rem;
+  }
+  .adm-hub-body h1 {
+    font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--display);
+    letter-spacing: -0.01em;
+    color: var(--white);
+    margin: 0 0 0.85rem;
+  }
+  .adm-hub-lede {
+    font: 400 1.1rem/1.5 var(--font-ui);
+    color: var(--mist);
+    max-width: 54ch;
+    margin: 0;
+  }
+  .adm-hub-lede a {
+    color: var(--white) !important;
+    text-decoration: underline;
+    text-decoration-color: var(--sounding);
+    text-underline-offset: 3px;
+  }
+  .adm-hub-lede a:hover { text-decoration-color: var(--magenta-d); }
+  .adm-hub-lede a.adm-hub-log {
+    color: var(--magenta-d) !important;
+    text-decoration: none;
+    font-family: var(--font-numeric);
+    font-size: 0.9rem;
+    margin-left: 0.35rem;
+    white-space: nowrap;
+  }
+  .adm-hub-lede a.adm-hub-log:hover { text-decoration: underline; }
+
+  /* Hide the duplicate markdown intro paragraph visually? No — keep it editable in Copycat!
+     Style it cleanly as a compact hairline sub-strip if present. */
+  main.article { display: block; max-width: 56rem; margin: 0 auto; padding: 0 1.5rem 0;
                  font: 400 1rem/1.65 var(--font-ui); color: var(--text);
                  background: var(--bg); }
 
-  /* Header: name only, tight rule beneath. */
-  .article-header { text-align: left; padding: 3rem 0 1.25rem; margin: 0 0 1.5rem;
-                    border-bottom: 1px solid var(--border); }
-  .article-title { font: 700 1.85rem/1.15 var(--font-ui); letter-spacing: -0.02em;
-                   color: var(--text); margin: 0; }
-
   /* Section labels: month headers in the release log. */
-  main.article h2 { font: 500 0.85rem/1.2 var(--font-numeric); letter-spacing: 0.08em;
+  main.article h2 { font: 500 0.82rem/1.2 var(--font-numeric); letter-spacing: 0.08em;
                    text-transform: uppercase; color: var(--muted); margin: 2.75rem 0 0.85rem; }
 
-  /* Project catalog: 5 value-proposition groups in a 2-column ledger grid. */
-  .catalog-group { margin: 2.25rem 0 0; }
-  .catalog-group:first-child { margin-top: 1.75rem; }
-  .catalog-group-head { padding-bottom: 0.6rem; margin-bottom: 1rem;
+  /* Project catalog: 5 value-proposition groups in a 2-column ruled ledger grid. */
+  .catalog-group { margin: 2.5rem 0 0; }
+  .catalog-group:first-child { margin-top: 0.75rem; }
+  .catalog-group-head { padding-bottom: 0.65rem; margin-bottom: 1.15rem;
                         border-bottom: 1px solid var(--border); }
-  .catalog-group-head h3 { font: 700 1.2rem/1.25 var(--font-ui); letter-spacing: -0.015em;
+  .catalog-group-head h3 { font: 400 1.65rem/1.15 var(--display); letter-spacing: -0.005em;
                            color: var(--text); margin: 0 0 0.25rem; }
-  .catalog-group-head p { font: 400 0.925rem/1.45 var(--font-ui); color: var(--muted); margin: 0; }
+  .catalog-group-head p { font: 400 0.94rem/1.45 var(--font-ui); color: var(--muted); margin: 0; }
 
   .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-                  gap: 1.1rem 2rem; }
-  @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 0.95rem; } }
+                  gap: 1.25rem 2.25rem; }
+  @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 1rem; } }
 
   .tool-item { min-width: 0; }
-  .tool-name { display: inline-block; font: 600 0.975rem/1.35 var(--font-ui);
-               color: var(--accent); text-decoration: none; margin-bottom: 0.15rem; }
-  .tool-name:hover { color: var(--accent-strong); text-decoration: underline; }
-  .tool-desc { font: 400 0.885rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0; }
-  .tool-inline-link { font: 500 0.82rem/1 var(--font-numeric); color: var(--muted);
+  .tool-name { display: inline-block; font: 600 1rem/1.35 var(--font-ui);
+               color: var(--accent) !important; text-decoration: none; margin-bottom: 0.15rem; }
+  .tool-name:hover { color: var(--accent-strong) !important; text-decoration: underline; }
+  .tool-desc { font: 400 0.9rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0; }
+  .tool-inline-link { font: 500 0.8rem/1 var(--font-numeric); color: var(--muted) !important;
                       text-decoration: underline; text-decoration-color: var(--border-strong);
                       white-space: nowrap; }
-  .tool-inline-link:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .tool-inline-link:hover { color: var(--accent) !important; text-decoration-color: var(--accent); }
   .tool-ext { font: 400 0.78rem/1.45 var(--font-numeric); color: var(--muted); margin: 0.3rem 0 0; }
-  .tool-ext a { color: var(--muted); text-decoration: underline; text-decoration-color: var(--border-strong); }
-  .tool-ext a:hover { color: var(--accent); text-decoration-color: var(--accent); }
+  .tool-ext a { color: var(--muted) !important; text-decoration: underline; text-decoration-color: var(--border-strong); }
+  .tool-ext a:hover { color: var(--accent) !important; text-decoration-color: var(--accent); }
 
-  /* Marketplace install block: flat uniform border, stacked commands with copy buttons. */
-  .marketplace-box { margin: 2.5rem 0 2.25rem; padding: 1.15rem 1.25rem;
+  /* Marketplace install block: flat uniform border, Night Watch stacked command bars. */
+  .marketplace-box { margin: 2.5rem 0 2.25rem; padding: 1.25rem 1.35rem;
                      background: var(--surface); border: 1px solid var(--border);
-                     border-radius: 6px; }
-  .marketplace-box-title { font: 600 1rem/1.3 var(--font-ui); color: var(--text); margin: 0 0 0.3rem; }
-  .marketplace-box p { font: 400 0.885rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0 0 0.85rem; }
-  .marketplace-cmds { display: flex; flex-direction: column; gap: 0.65rem; }
+                     border-radius: 4px; }
+  .marketplace-box-title { font: 400 1.45rem/1.2 var(--display); color: var(--text); margin: 0 0 0.35rem; }
+  .marketplace-box p { font: 400 0.9rem/1.5 var(--font-ui); color: var(--text-2, var(--text)); margin: 0 0 0.95rem; }
+  .marketplace-cmds { display: flex; flex-direction: column; gap: 0.7rem; }
   .marketplace-cmd-row { min-width: 0; }
   .marketplace-cmd-label { display: block; font: 500 0.72rem/1.2 var(--font-numeric);
                            text-transform: uppercase; letter-spacing: 0.06em;
                            color: var(--muted); margin-bottom: 0.25rem; }
   .marketplace-cmd-bar { display: flex; align-items: center; gap: 0.5rem;
-                         background: var(--code-bg); border: 1px solid var(--border);
-                         border-radius: 4px; padding: 0.4rem 0.5rem 0.4rem 0.7rem; }
+                         background: var(--code-bg); border: 1px solid var(--rule-d);
+                         border-radius: 4px; padding: 0.5rem 0.55rem 0.5rem 0.8rem; }
   .marketplace-cmd-bar code { flex: 1 1 auto; min-width: 0; font: 0.82rem/1.45 var(--font-numeric);
-                              background: transparent; padding: 0; border-radius: 0;
-                              overflow-x: auto; white-space: nowrap; color: var(--text); }
+                              background: transparent !important; padding: 0 !important; border-radius: 0;
+                              overflow-x: auto; white-space: nowrap; color: var(--code-fg) !important; }
   .copy-btn { flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
-              width: 1.75rem; height: 1.75rem; padding: 0; border: 1px solid transparent;
-              border-radius: 4px; background: transparent; color: var(--muted); cursor: pointer; }
-  .copy-btn:hover { color: var(--text); background: var(--surface); border-color: var(--border); }
-  .copy-btn[data-copied="true"] { color: var(--accent); }
+              width: 1.85rem; height: 1.85rem; padding: 0; border: 1px solid var(--rule-d);
+              border-radius: 4px; background: var(--watch); color: var(--mist); cursor: pointer; }
+  .copy-btn:hover { color: var(--white); border-color: var(--magenta-d); }
+  .copy-btn[data-copied="true"] { color: var(--magenta-d); border-color: var(--magenta-d); }
   .copy-btn svg { width: 14px; height: 14px; display: block; }
 
-  /* Log entries: bordered rows with a mono lead line. */
+  /* Log entries: ruled rows with a mono lead line. */
   main.article p:has(> strong:first-child) {
-    border-top: 1px solid var(--border); padding: 1rem 0 1.25rem; margin: 0 0 0.25rem;
+    border-top: 1px solid var(--border); padding: 1.05rem 0 1.25rem; margin: 0 0 0.25rem;
   }
   main.article p:has(> strong:first-child) > strong:first-child {
-    display: block; font: 500 0.875rem/1.4 var(--font-numeric); margin-bottom: 0.35rem;
+    display: block; font: 500 0.875rem/1.4 var(--font-numeric); margin-bottom: 0.35rem; color: var(--text);
   }
   main.article p { margin: 0 0 1rem; }
   main.article a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
   main.article a:hover { color: var(--accent-strong); }
-  main.article code { font: 0.875em var(--font-numeric); background: var(--code-bg);
-                       border-radius: 4px; padding: 0.15em 0.35em; }
+  main.article code { font: 0.85em var(--font-numeric); background: var(--shallows); color: var(--navy);
+                       border-radius: 3px; padding: 0.12em 0.35em; }
+  [data-theme="dark"] main.article code { background: var(--watch); color: var(--white); }
+
+  /* Full-bleed Night Watch shared sibling footer */
+  .adm-hub-footer {
+    background: var(--night);
+    color: var(--mist);
+    border-top: 1px solid var(--rule-d);
+    width: 100vw;
+    margin-left: calc(50% - 50vw);
+    margin-top: 3.5rem;
+    padding: 2.5rem 0 3rem;
+    font-size: 0.875rem;
+  }
+  .adm-hub-footer-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding-bottom: 1.25rem;
+    border-bottom: 1px solid var(--rule-d);
+    margin-bottom: 1.25rem;
+  }
+  .adm-hub-footer-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    color: var(--white) !important;
+    font: 400 1.25rem/1 var(--display);
+    text-decoration: none !important;
+  }
+  .adm-hub-siblings {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.15rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font: 500 0.8125rem/1.5 var(--font-numeric);
+  }
+  .adm-hub-siblings a { color: var(--mist) !important; text-decoration: none !important; }
+  .adm-hub-siblings a:hover { color: var(--white) !important; text-decoration: underline !important; }
+  .adm-hub-footer-meta {
+    margin-top: 1.15rem;
+    font-size: 0.8125rem;
+    color: var(--sounding);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+  }
+  .adm-hub-footer-meta a { color: var(--mist) !important; text-decoration: none !important; }
+  .adm-hub-footer-meta a:hover { color: var(--white) !important; text-decoration: underline !important; }
 </style>
+<header class="adm-hub-hero">
+  <div class="adm-hub-inner">
+    <nav class="adm-hub-nav" aria-label="Primary">
+      <a class="adm-hub-brand" href="https://lavallee.github.io/">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0b1e36"/><svg x="12.84" y="5.60" width="38.32" height="52.8" viewBox="0 0 38.32 52.8"><polyline points="31.92,11.48 23.32,6.40 22.84,18.24 31.92,11.48" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22.84,18.24 11.56,22.28 6.40,46.40 16.68,42.56 22.84,18.24" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 6.5"/><path d="M 31.92,0.68 Q 32.51,10.29 37.32,11.48 Q 32.51,12.67 31.92,22.28 Q 31.33,12.67 26.52,11.48 Q 31.33,10.29 31.92,0.68 Z" fill="#f06aa8"/></svg></svg>
+        <span>Marc Lavallee</span>
+      </a>
+      <div class="adm-hub-links">
+        <a href="https://github.com/lavallee">GitHub</a>
+        <a href="https://www.lyra-forge.com">Lyra Forge</a>
+        <a href="https://www.lyra-tk.com">Lyra TK</a>
+        <a href="#december-2026">Release log</a>
+        <button type="button" class="adm-hub-theme" id="adm-theme-toggle" aria-label="Toggle dark mode">night watch</button>
+      </div>
+    </nav>
+    <div class="adm-hub-body">
+      <h1>Open-source tools for research, decisions, and work with AI.</h1>
+    </div>
+  </div>
+</header>
+<script>
+  (function () {
+    var root = document.documentElement;
+    var btn = document.getElementById("adm-theme-toggle");
+    var saved = null;
+    try { saved = localStorage.getItem("adm-theme"); } catch (e) {}
+    var initial = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+    function apply(mode) {
+      root.setAttribute("data-theme", mode);
+      if (btn) btn.textContent = mode === "dark" ? "admiralty day" : "night watch";
+    }
+    apply(initial);
+    if (btn) {
+      btn.addEventListener("click", function () {
+        var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        apply(next);
+        try { localStorage.setItem("adm-theme", next); } catch (e) {}
+      });
+    }
+  })();
+</script>
 <p data-artoo-src="a4">I build open-source tools for research, decision-making, journalism, and creative work with AI. Find me on <a href="https://github.com/lavallee">GitHub</a>, <a href="https://x.com/lavallee">X</a>, and <a href="https://www.linkedin.com/in/marclavallee">LinkedIn</a>; the studio lives at <a href="https://www.lyra-forge.com">Lyra Forge</a> and <a href="https://www.lyra-tk.com">Lyra-TK</a>. <a href="#december-2026">Release log ↓</a></p>
-<div class="catalog-group" id="project-catalog" data-block="html" data-src="content.md:103">
+<div class="catalog-group" id="project-catalog" data-block="html" data-src="content.md:324">
   <div class="catalog-group-head">
     <h3 id="collaborate-with-agents">Collaborate with agents</h3>
     <p>Shared canvases, artifacts, and visualizations you and your agents edit together.</p>
@@ -150,7 +372,7 @@
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/leyline">leyline</a>
-      <p class="tool-desc">Shared working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity.</p>
+      <p class="tool-desc">Shared working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity. <a class="tool-inline-link" href="https://lavallee.github.io/leyline/">Docs</a></p>
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/artoo">artoo</a>
@@ -421,6 +643,32 @@
 <h2 id="january-2026" data-artoo-src="a131">January 2026</h2>
 <p data-artoo-src="a132"><strong>Jan 30 — <a href="https://github.com/lavallee/cub/releases">cub v0.27.0–v0.29.0</a>.</strong> A new Claude Agent SDK harness behind a harness abstraction, a ledger system, a punchlist command and a unified task CLI. 0.28.0 moves to one work-tracking model and invokes Claude Code for plan stages instead of generating them from templates. <a href="https://github.com/lavallee/cub">Code</a></p>
 <p data-artoo-src="a133"><strong>Jan 18 — <a href="https://github.com/lavallee/cub/releases">cub v0.13.0–v0.26.4</a>.</strong> Twenty-two releases in six days, starting with the rename from Curb to Cub. They add a vision-to-tasks pipeline, plan review, interview mode, document import, git workflow integration, a guardrails system for lessons learned, a Python core, a live dashboard, git worktrees for parallel work, a Docker sandbox mode and a hooks system. <a href="https://github.com/lavallee/cub">Code</a></p>
+<footer class="adm-hub-footer" id="admiralty-footer" data-block="html" data-src="content.md:740">
+  <div class="adm-hub-inner">
+    <div class="adm-hub-footer-top">
+      <a class="adm-hub-footer-brand" href="https://www.lyra-forge.com">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0f2a4a"/><svg x="12.84" y="5.60" width="38.32" height="52.8" viewBox="0 0 38.32 52.8"><polyline points="31.92,11.48 23.32,6.40 22.84,18.24 31.92,11.48" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22.84,18.24 11.56,22.28 6.40,46.40 16.68,42.56 22.84,18.24" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 6.5"/><path d="M 31.92,0.68 Q 32.51,10.29 37.32,11.48 Q 32.51,12.67 31.92,22.28 Q 31.33,12.67 26.52,11.48 Q 31.33,10.29 31.92,0.68 Z" fill="#f06aa8"/></svg></svg>
+        <span>Lyra Forge Open Source</span>
+      </a>
+      <ul class="adm-hub-siblings" aria-label="Tier 1 open-source tools">
+        <li><a href="https://lavallee.github.io/somm/">somm</a></li>
+        <li><a href="https://lavallee.github.io/milton/">milton</a></li>
+        <li><a href="https://lavallee.github.io/vizier/">vizier</a></li>
+        <li><a href="https://lavallee.github.io/artoo/">artoo</a></li>
+        <li><a href="https://lavallee.github.io/daymark/">daymark</a></li>
+        <li><a href="https://lavallee.github.io/spindle/">spindle</a></li>
+        <li><a href="https://lavallee.github.io/toucan/">toucan</a></li>
+        <li><a href="https://lavallee.github.io/flip/">flip</a></li>
+        <li><a href="https://lavallee.github.io/yoinker/">yoinker</a></li>
+        <li><a href="https://lavallee.github.io/leyline/">leyline</a></li>
+      </ul>
+    </div>
+    <div class="adm-hub-footer-meta">
+      <span>Built with <a href="https://lavallee.github.io/artoo/">artoo</a> · Admiralty system</span>
+      <span><a href="https://github.com/lavallee">github.com/lavallee</a> · <a href="https://www.lyra-forge.com">lyra-forge.com</a></span>
+    </div>
+  </div>
+</footer>
 
   <footer class="article-colophon">
     Built as a self-contained artifact with

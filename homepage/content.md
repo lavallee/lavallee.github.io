@@ -119,13 +119,118 @@ description: A running log of open-source releases, newest first.
   }
   .adm-hub-theme:hover { color: var(--white); border-color: var(--sounding); }
   .adm-hub-body {
-    padding: 2.5rem 0 2.75rem;
+    padding: 2rem 0 2.5rem;
   }
   .adm-hub-body h1 {
-    font: 400 clamp(2.4rem, 5vw, 3.6rem)/1.05 var(--display);
+    font: 400 clamp(2.2rem, 4.6vw, 3.35rem)/1.06 var(--display);
     letter-spacing: -0.01em;
     color: var(--white);
-    margin: 0 0 0.85rem;
+    margin: 0 0 1.5rem;
+    max-width: 22ch;
+  }
+
+  /* Interactive Visual Showcase inside Admiralty Hero Band */
+  .adm-showcase {
+    background: var(--night);
+    border: 1px solid var(--rule-d);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+  .adm-showcase-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    padding: 0.6rem 0.85rem;
+    background: var(--watch);
+    border-bottom: 1px solid var(--rule-d);
+    flex-wrap: wrap;
+  }
+  .adm-showcase-tabs {
+    display: flex;
+    gap: 0.35rem;
+    flex-wrap: wrap;
+  }
+  .adm-showcase-tab {
+    background: transparent;
+    color: var(--mist);
+    border: 1px solid transparent;
+    border-radius: 4px;
+    padding: 0.32rem 0.65rem;
+    font: 500 0.78rem/1.2 var(--font-numeric);
+    cursor: pointer;
+  }
+  .adm-showcase-tab:hover { color: var(--white); }
+  .adm-showcase-tab[aria-selected="true"] {
+    background: var(--night);
+    color: var(--white);
+    border-color: var(--magenta-d);
+  }
+  .adm-showcase-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    background: var(--magenta-d);
+    color: var(--night) !important;
+    border-radius: 4px;
+    padding: 0.36rem 0.75rem;
+    font: 600 0.78rem/1.2 var(--font-ui);
+    text-decoration: none !important;
+    white-space: nowrap;
+  }
+  .adm-showcase-cta:hover { background: var(--magenta-d-strong); }
+  .adm-showcase-stage {
+    padding: 1rem;
+    background: var(--night);
+  }
+  .adm-showcase-pane { display: none; }
+  .adm-showcase-pane.is-active { display: block; }
+  .adm-showcase-media {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 3px;
+    border: 1px solid var(--rule-d);
+    background: var(--night);
+  }
+  .adm-showcase-media--svg {
+    background: var(--white);
+    padding: 0.5rem;
+  }
+  .adm-showcase-caption {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 0.75rem;
+    font: 400 0.85rem/1.45 var(--font-ui);
+    color: var(--mist);
+  }
+  .adm-showcase-caption code {
+    font: 500 0.78rem/1.3 var(--font-numeric);
+    color: var(--white);
+    background: var(--watch);
+    padding: 0.15rem 0.45rem;
+    border-radius: 3px;
+    border: 1px solid var(--rule-d);
+  }
+  .adm-demo-strip {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 1rem;
+    margin-top: 1rem;
+    font: 500 0.78rem/1.5 var(--font-numeric);
+    color: var(--sounding);
+  }
+  .adm-demo-strip a {
+    color: var(--mist) !important;
+    text-decoration: none !important;
+  }
+  .adm-demo-strip a:hover {
+    color: var(--white) !important;
+    text-decoration: underline !important;
   }
   .adm-hub-lede {
     font: 400 1.1rem/1.5 var(--font-ui);
@@ -293,6 +398,55 @@ description: A running log of open-source releases, newest first.
     </nav>
     <div class="adm-hub-body">
       <h1>Open-source tools for research, decisions, and work with AI.</h1>
+      <div class="adm-showcase" aria-label="Interactive tool demonstrations">
+        <div class="adm-showcase-bar">
+          <div class="adm-showcase-tabs" role="tablist" aria-label="Featured tool previews">
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="true" data-pane="vizier" data-cta-label="Open SVG Playground →" data-cta-href="https://lavallee.github.io/vizier/playground.html">vizier · chart critique</button>
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="milton" data-cta-label="Open .jsonl Analyzer →" data-cta-href="https://lavallee.github.io/milton/analyzer.html">milton · agent accounting</button>
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="somm" data-cta-label="Open Routing Simulator →" data-cta-href="https://lavallee.github.io/somm/simulator.html">somm · LLM routing</button>
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="artoo" data-cta-label="See Provenance Drawer →" data-cta-href="https://lavallee.github.io/artoo/">artoo · offline artifacts</button>
+          </div>
+          <a class="adm-showcase-cta" id="adm-showcase-cta" href="https://lavallee.github.io/vizier/playground.html">Open SVG Playground →</a>
+        </div>
+        <div class="adm-showcase-stage">
+          <div class="adm-showcase-pane is-active" data-pane="vizier">
+            <img class="adm-showcase-media adm-showcase-media--svg" src="media/vizier-proof.svg" alt="Vizier before-and-after chart critique with Machado-2009 colorblind simulation strip" loading="eager">
+            <div class="adm-showcase-caption">
+              <span>Before/after chart critique catching red-green CVD collisions and truncated baselines — or drop your own SVG locally in the browser.</span>
+              <code>uvx --from datavizier vizier doctor</code>
+            </div>
+          </div>
+          <div class="adm-showcase-pane" data-pane="milton">
+            <img class="adm-showcase-media" src="media/milton.gif" alt="Milton CLI demo running report --sample and efficiency --sample" loading="lazy">
+            <div class="adm-showcase-caption">
+              <span>Conservative SQLite accounting across Claude Code, Codex, and Pi traces — zero cloud telemetry, zero invented prices.</span>
+              <code>uvx --from milton-ai milton report --sample</code>
+            </div>
+          </div>
+          <div class="adm-showcase-pane" data-pane="somm">
+            <img class="adm-showcase-media" src="media/somm.gif" alt="Somm CLI demo running offline 3-call replay with 429 fallback into SQLite" loading="lazy">
+            <div class="adm-showcase-caption">
+              <span>Single-call Python LLM router with automatic 429 fallback, budget caps, and an inspectable local SQLite ledger.</span>
+              <code>uvx somm demo</code>
+            </div>
+          </div>
+          <div class="adm-showcase-pane" data-pane="artoo">
+            <img class="adm-showcase-media" src="media/artoo.gif" alt="Artoo CLI demo scaffolding, building, and verifying an offline HTML artifact" loading="lazy">
+            <div class="adm-showcase-caption">
+              <span>Self-contained HTML explainers that open from file:// with a deny-by-default publish firewall and zero-JS Provenance Drawer.</span>
+              <code>uv tool install artoo-artifacts</code>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="adm-demo-strip" aria-label="More live browser demos">
+        <span>More live demos:</span>
+        <a href="https://lavallee.github.io/toucan/explorer.html">toucan co-edit canvas</a>
+        <a href="https://lavallee.github.io/spindle/explorer.html">spindle skill router</a>
+        <a href="https://lavallee.github.io/flip/demo.html">flip evidence explorer</a>
+        <a href="https://lavallee.github.io/leyline/">leyline SSE inspector</a>
+        <a href="https://lavallee.github.io/daymark/">daymark handoff stepper</a>
+      </div>
     </div>
   </div>
 </header>
@@ -315,6 +469,20 @@ description: A running log of open-source releases, newest first.
         try { localStorage.setItem("adm-theme", next); } catch (e) {}
       });
     }
+    var tabs = document.querySelectorAll(".adm-showcase-tab");
+    var panes = document.querySelectorAll(".adm-showcase-pane");
+    var cta = document.getElementById("adm-showcase-cta");
+    tabs.forEach(function (tab) {
+      tab.addEventListener("click", function () {
+        var id = tab.getAttribute("data-pane");
+        tabs.forEach(function (t) { t.setAttribute("aria-selected", t === tab ? "true" : "false"); });
+        panes.forEach(function (p) { p.classList.toggle("is-active", p.getAttribute("data-pane") === id); });
+        if (cta) {
+          cta.textContent = tab.getAttribute("data-cta-label") || "";
+          cta.setAttribute("href", tab.getAttribute("data-cta-href") || "#");
+        }
+      });
+    });
   })();
 </script>
 :::
@@ -330,7 +498,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
   <div class="catalog-grid">
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/toucan">toucan</a>
-      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you. <a class="tool-inline-link" href="https://lavallee.github.io/toucan/">Docs</a></p>
+      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you. <a class="tool-inline-link" href="https://lavallee.github.io/toucan/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/toucan/explorer.html">Explorer</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/toucan-source-daymark">toucan-source-daymark</a></p>
     </div>
     <div class="tool-item">
@@ -344,7 +512,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
-      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a></p>
+      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/vizier/playground.html">Playground</a></p>
     </div>
   </div>
 </div>
@@ -357,7 +525,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
   <div class="catalog-grid">
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/flip">flip</a>
-      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks. <a class="tool-inline-link" href="https://lavallee.github.io/flip/">Docs</a></p>
+      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks. <a class="tool-inline-link" href="https://lavallee.github.io/flip/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/flip/demo.html">Demo</a></p>
       <p class="tool-ext">extensions: <a href="https://github.com/lavallee/flip-documents">documents</a> · <a href="https://github.com/lavallee/flip-github">github</a> · <a href="https://github.com/lavallee/flip-papers">papers</a> · <a href="https://github.com/lavallee/flip-reddit">reddit</a> · <a href="https://github.com/lavallee/flip-youtube">youtube</a> · <a href="https://github.com/lavallee/flip-publication">publication</a> · <a href="https://github.com/lavallee/flip-research">research</a> · <a href="https://github.com/lavallee/flip-examples">examples</a></p>
     </div>
     <div class="tool-item">
@@ -397,7 +565,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
   <div class="catalog-grid">
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/spindle">spindle</a>
-      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use. <a class="tool-inline-link" href="https://lavallee.github.io/spindle/">Docs</a></p>
+      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use. <a class="tool-inline-link" href="https://lavallee.github.io/spindle/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/spindle/explorer.html">Explorer</a></p>
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/yoinker">yoinker</a>
@@ -414,7 +582,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
   <div class="catalog-grid">
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/somm">somm</a>
-      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory. <a class="tool-inline-link" href="https://lavallee.github.io/somm/">Docs</a></p>
+      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory. <a class="tool-inline-link" href="https://lavallee.github.io/somm/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/somm/simulator.html">Simulator</a></p>
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/gipper">gipper</a>
@@ -422,11 +590,11 @@ I build open-source tools for research, decision-making, journalism, and creativ
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/milton">milton</a>
-      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git. <a class="tool-inline-link" href="https://lavallee.github.io/milton/">Docs</a></p>
+      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git. <a class="tool-inline-link" href="https://lavallee.github.io/milton/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/milton/analyzer.html">Analyzer</a></p>
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
-      <p class="tool-desc">A contract for portable, versioned operational components.</p>
+      <p class="tool-desc">A contract for portable, versioned operational components. <a class="tool-inline-link" href="https://lavallee.github.io/chip/">Docs</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/chipsocket">chipsocket</a></p>
     </div>
   </div>
@@ -480,6 +648,20 @@ I build open-source tools for research, decision-making, journalism, and creativ
 :::
 
 ## December 2026
+
+**Dec 13 — Interactive browser demos & unified Admiralty brochure sites.** All ten flagship tool sites now share the Admiralty day / Night Watch dark visual system, dedicated architectural comparison pages (`vs-*.html` / `methodology.html`), and zero-login browser demos: `vizier`'s local SVG dropzone critic, `milton`'s local `.jsonl` exhaust analyzer, `somm`'s Routing & Budget Simulator, `spindle`'s Skill-Routing & Token-Budget Explorer, `toucan`'s zero-key Simulate Agent Co-Edit canvas, and `flip`'s Claim→Source Evidence Explorer.
+
+**Dec 12 — [somm v0.34.0–v0.34.2](https://github.com/lavallee/somm/releases/tag/v0.34.2).** Adds `somm demo` (zero-API-key 3-call replay with simulated 429 fallback into an inspectable SQLite ledger), distills the README into modular `docs/`, adds `llms.txt`, and ships `simulator.html` and `vs-litellm.html`. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/) · [Simulator](https://lavallee.github.io/somm/simulator.html)
+
+**Dec 12 — [milton v0.2.2–v0.2.3](https://github.com/lavallee/milton/releases/tag/v0.2.3).** Adds zero-config `--sample` mode (`uvx --from milton-ai milton report --sample`) with bundled synthetic Claude Code, Codex, and Pi exhaust, `py.typed`, `llms.txt`, a client-side `.jsonl` browser analyzer, and `vs-ccusage.html`. [Code](https://github.com/lavallee/milton) · [Docs](https://lavallee.github.io/milton/) · [Analyzer](https://lavallee.github.io/milton/analyzer.html)
+
+**Dec 12 — [vizier v0.4.1](https://github.com/lavallee/vizier/releases/tag/v0.4.1).** Adds `vizier --version`, syncs all 19 live MCP tools, ships a deterministic Before/After Critique & Repair + Machado-2009 CVD SVG proof, a client-side SVG dropzone playground, `methodology.html`, and `llms.txt`. [Code](https://github.com/lavallee/vizier) · [Docs](https://lavallee.github.io/vizier/) · [Playground](https://lavallee.github.io/vizier/playground.html)
+
+**Dec 12 — [artoo v0.12.1](https://github.com/lavallee/artoo/releases/tag/v0.12.1).** Adds a zero-JS Self-Verifying Provenance Drawer (`--no-provenance-drawer` opt-out) to generated HTML articles and collections, a 3-artifact examples gallery (`minimal-report`, `evidence-brief`, `architecture-guide`), and `vs-quarto.html`. [Code](https://github.com/lavallee/artoo) · [Docs](https://lavallee.github.io/artoo/)
+
+**Dec 12 — [daymark v0.11.1–v0.11.2](https://github.com/lavallee/daymark/releases/tag/v0.11.2).** Adds a 1-command seeded SQLite 2-agent + human unlock handoff demo (`examples/agent-handoff.sh`), refreshed `llms.txt`, an interactive 3-step handoff stepper, `vs-beads-and-linear.html`, and an OIDC PyPI publish workflow. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 12 — [leyline v0.10.0](https://github.com/lavallee/leyline/releases/tag/v0.10.0).** First GitHub Release. Adds zero-dependency `EventStreamInspector` React drawer + live browser SSE simulator, zero-key MCP tool-approval and provider-swap examples, `docs/wire-protocol.md`, `vs-vercel-ai-sdk.html`, and `llms.txt`. [Code](https://github.com/lavallee/leyline) · [Docs](https://lavallee.github.io/leyline/)
 
 **Dec 8 — [daymark v0.11.0](https://github.com/lavallee/daymark/releases/tag/v0.11.0).** Adds a `product` management preset with parked `triage`, `backlog`, and `icebox` stages so incoming features, bugs, pitches, and research stay out of `ready` and `Today`, alongside active stages (`shaping`, `ready`, `building`, `review`, `shipped`, `dropped`) and `horizon`, `appetite`, `impact`, `area`, and `source` fields. New verbs cover the loop: `daymark intake` captures straight into `triage`, `daymark triage` disposes items in one step, and `daymark roadmap PROJECT` (also via MCP `daymark_view`) renders the triage queue, Now/Next/Later/Icebox/Shipped lanes, initiatives, releases, and health counts. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
 

@@ -401,12 +401,12 @@ description: A running log of open-source releases, newest first.
       <div class="adm-showcase" aria-label="Interactive tool demonstrations">
         <div class="adm-showcase-bar">
           <div class="adm-showcase-tabs" role="tablist" aria-label="Featured tool previews">
-            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="true" data-pane="vizier" data-cta-label="See vizier →" data-cta-href="https://lavallee.github.io/vizier/">vizier · a graphics desk</button>
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="true" data-pane="vizier" data-cta-label="Try it on your table →" data-cta-href="https://lavallee.github.io/vizier/playground.html">vizier · a graphics desk</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="milton" data-cta-label="Open .jsonl Analyzer →" data-cta-href="https://lavallee.github.io/milton/analyzer.html">milton · agent accounting</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="somm" data-cta-label="Open Routing Simulator →" data-cta-href="https://lavallee.github.io/somm/simulator.html">somm · LLM routing</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="artoo" data-cta-label="See Provenance Drawer →" data-cta-href="https://lavallee.github.io/artoo/">artoo · offline artifacts</button>
           </div>
-          <a class="adm-showcase-cta" id="adm-showcase-cta" href="https://lavallee.github.io/vizier/">See vizier →</a>
+          <a class="adm-showcase-cta" id="adm-showcase-cta" href="https://lavallee.github.io/vizier/playground.html">Try it on your table →</a>
         </div>
         <div class="adm-showcase-stage">
           <div class="adm-showcase-pane is-active" data-pane="vizier">
@@ -648,6 +648,8 @@ I build open-source tools for research, decision-making, journalism, and creativ
 :::
 
 ## December 2026
+
+**Dec 15 — [vizier v0.5.1](https://github.com/lavallee/vizier/releases/tag/v0.5.1) and a new playground.** The [playground](https://lavallee.github.io/vizier/playground.html) now runs the real vizier package in your browser: paste a table, say what you want to show, and get the verdict, the ranked charts drawn from your rows and their honesty notes; explore a table; or drop a chart to critique. 0.5.1 fixes a sentence that could splice two series' numbers together, answers "which district…?" questions on the dimension asked, and checks compound claims ("rose through 2022 and fell in 2023") part by part. [Code](https://github.com/lavallee/vizier) · [Playground](https://lavallee.github.io/vizier/playground.html)
 
 **Dec 15 — [vizier v0.5.0](https://github.com/lavallee/vizier/releases/tag/v0.5.0).** Back to the job: explore a table, show a finding, judge the result. `vizier show --for "your claim"` now checks the claim against the rows and says plainly when they don't bear it out, then draws what the claim needs — the claimed series highlighted, growth as percent change, a gap as a difference. `vizier analyze` becomes an honesty critic with 38 checks (truncated baselines, dual axes, inverted axes, binning, labelling), and `review-spec` gives agents JSON-Patch fixes for the Vega-Lite charts they make. On a new 35-case benchmark the headline score goes from 0.46 to 0.97. [Code](https://github.com/lavallee/vizier) · [Docs](https://lavallee.github.io/vizier/)
 

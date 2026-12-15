@@ -401,19 +401,19 @@ description: A running log of open-source releases, newest first.
       <div class="adm-showcase" aria-label="Interactive tool demonstrations">
         <div class="adm-showcase-bar">
           <div class="adm-showcase-tabs" role="tablist" aria-label="Featured tool previews">
-            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="true" data-pane="vizier" data-cta-label="Open SVG Playground →" data-cta-href="https://lavallee.github.io/vizier/playground.html">vizier · chart critique</button>
+            <button type="button" class="adm-showcase-tab" role="tab" aria-selected="true" data-pane="vizier" data-cta-label="See vizier →" data-cta-href="https://lavallee.github.io/vizier/">vizier · a graphics desk</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="milton" data-cta-label="Open .jsonl Analyzer →" data-cta-href="https://lavallee.github.io/milton/analyzer.html">milton · agent accounting</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="somm" data-cta-label="Open Routing Simulator →" data-cta-href="https://lavallee.github.io/somm/simulator.html">somm · LLM routing</button>
             <button type="button" class="adm-showcase-tab" role="tab" aria-selected="false" data-pane="artoo" data-cta-label="See Provenance Drawer →" data-cta-href="https://lavallee.github.io/artoo/">artoo · offline artifacts</button>
           </div>
-          <a class="adm-showcase-cta" id="adm-showcase-cta" href="https://lavallee.github.io/vizier/playground.html">Open SVG Playground →</a>
+          <a class="adm-showcase-cta" id="adm-showcase-cta" href="https://lavallee.github.io/vizier/">See vizier →</a>
         </div>
         <div class="adm-showcase-stage">
           <div class="adm-showcase-pane is-active" data-pane="vizier">
-            <img class="adm-showcase-media adm-showcase-media--svg" src="media/vizier-proof.svg" alt="Vizier before-and-after chart critique with Machado-2009 colorblind simulation strip" loading="eager">
+            <img class="adm-showcase-media adm-showcase-media--svg" src="media/vizier-hero.svg" alt="vizier takes a table and a claim, ranks the ways to show it, draws the best form from the real rows with honesty notes, and explores the table before there is a claim" loading="eager">
             <div class="adm-showcase-caption">
-              <span>Before/after chart critique catching red-green CVD collisions and truncated baselines — or drop your own SVG locally in the browser.</span>
-              <code>uvx --from datavizier vizier doctor</code>
+              <span>A table and a claim in; ranked options, the best form drawn from your rows, and its honesty notes out — plus a contact sheet of the table before there is a claim.</span>
+              <code>uvx --from datavizier vizier show data.csv --for "your claim"</code>
             </div>
           </div>
           <div class="adm-showcase-pane" data-pane="milton">
@@ -512,7 +512,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
-      <p class="tool-desc">Generate and critique journalistic data visualizations — chart form, encoding, and a corpus-backed critic. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/vizier/playground.html">Playground</a></p>
+      <p class="tool-desc">Explore a table, then show a finding: the right chart, drawn from your rows, with the honesty notes a graphics desk would raise — and a critic for the result. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/vizier/playground.html">Playground</a></p>
     </div>
   </div>
 </div>

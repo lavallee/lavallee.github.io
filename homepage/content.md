@@ -446,6 +446,7 @@ description: A running log of open-source releases, newest first.
         <a href="https://lavallee.github.io/flip/demo.html">flip evidence explorer</a>
         <a href="https://lavallee.github.io/leyline/">leyline SSE inspector</a>
         <a href="https://lavallee.github.io/daymark/">daymark handoff stepper</a>
+        <a href="https://lavallee.github.io/chip/#use-cases">chip &amp; chipsocket use cases</a>
       </div>
     </div>
   </div>
@@ -594,7 +595,7 @@ I build open-source tools for research, decision-making, journalism, and creativ
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
-      <p class="tool-desc">A contract for portable, versioned operational components. <a class="tool-inline-link" href="https://lavallee.github.io/chip/">Docs</a></p>
+      <p class="tool-desc">Move the code-vs-model boundary on production evidence: seat rules, models, and noise-floored shadows behind one Python function (<code>chipsocket</code>), and package standing judgments with receipts and fail-closed authority (<code>chip</code>). <a class="tool-inline-link" href="https://lavallee.github.io/chip/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/chip/#use-cases">Use Cases</a> · <a class="tool-inline-link" href="https://lavallee.github.io/chip/vs-routers.html">vs Routers</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/chipsocket">chipsocket</a></p>
     </div>
   </div>
@@ -648,6 +649,8 @@ I build open-source tools for research, decision-making, journalism, and creativ
 :::
 
 ## December 2026
+
+**Dec 16 — [chip v0.4.1](https://github.com/lavallee/chip/releases/tag/v0.4.1) &amp; [chipsocket v0.3.0](https://github.com/lavallee/chipsocket/releases/tag/v0.3.0).** Hardened package-root confinement, receipt immutability, thread-safe sinks, `--socket` CLI filtering, and `chipsocket by-band`. Refreshed [lavallee.github.io/chip](https://lavallee.github.io/chip/) onto the Admiralty design system with an interactive 5-use-case explorer (same-event dedup, support ticket triage, PR risk gate, Phase 0 invoice screening, and regulatory/CVE watchdog), a side-by-side [comparison vs. routers &amp; DSPy](https://lavallee.github.io/chip/vs-routers.html), and a runnable offline `examples/support_triage.py` loop that learns score cuts from receipts. [chip](https://github.com/lavallee/chip) · [chipsocket](https://github.com/lavallee/chipsocket) · [Use Cases](https://lavallee.github.io/chip/#use-cases)
 
 **Dec 15 — [vizier v0.5.1](https://github.com/lavallee/vizier/releases/tag/v0.5.1) and a new playground.** The [playground](https://lavallee.github.io/vizier/playground.html) now runs the real vizier package in your browser: paste a table, say what you want to show, and get the verdict, the ranked charts drawn from your rows and their honesty notes; explore a table; or drop a chart to critique. 0.5.1 fixes a sentence that could splice two series' numbers together, answers "which district…?" questions on the dimension asked, and checks compound claims ("rose through 2022 and fell in 2023") part by part. [Code](https://github.com/lavallee/vizier) · [Playground](https://lavallee.github.io/vizier/playground.html)
 

@@ -10,6 +10,100 @@
 <link rel="stylesheet" href="lib/artoo-kit/base.css">
 <link rel="stylesheet" href="lib/artoo-kit/article.css">
 <link rel="stylesheet" href="lib/artoo-kit/components.css">
+<style data-artoo-provenance-drawer-style>
+.artoo-drawer {
+  position: fixed;
+  right: var(--sp-4, 1rem);
+  bottom: var(--sp-4, 1rem);
+  z-index: 40;
+  font-family: var(--font-ui);
+  font-size: var(--text-xs, 0.75rem);
+  color: var(--text);
+  max-width: calc(100vw - var(--sp-8, 2rem));
+}
+.artoo-drawer__pill {
+  list-style: none;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2, 0.5rem);
+  padding: var(--sp-1, 0.25rem) var(--sp-3, 0.75rem);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--muted);
+  border: 1px solid var(--border-strong);
+  user-select: none;
+  line-height: var(--leading-normal, 1.5);
+}
+.artoo-drawer__pill::-webkit-details-marker { display: none; }
+.artoo-drawer__pill:hover,
+.artoo-drawer[open] .artoo-drawer__pill {
+  color: var(--text);
+  border-color: var(--accent);
+}
+.artoo-drawer__pill:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+.artoo-drawer__panel {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + var(--sp-2, 0.5rem));
+  width: min(22rem, calc(100vw - var(--sp-8, 2rem)));
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius, 8px);
+  padding: var(--sp-4, 1rem);
+  line-height: var(--leading-normal, 1.5);
+}
+.artoo-drawer__title {
+  font-weight: 600;
+  color: var(--text);
+  margin: 0 0 var(--sp-2, 0.5rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: var(--sp-2, 0.5rem);
+}
+.artoo-drawer__title code,
+.artoo-drawer__meta code {
+  font-family: var(--font-numeric);
+  background: var(--code-bg);
+  padding: 0 var(--sp-1, 0.25rem);
+  border-radius: var(--radius-sm, 4px);
+  word-break: break-word;
+}
+.artoo-drawer__meta {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--sp-1, 0.25rem) var(--sp-3, 0.75rem);
+  margin: 0 0 var(--sp-3, 0.75rem);
+}
+.artoo-drawer__meta dt {
+  color: var(--muted);
+  font-weight: 500;
+}
+.artoo-drawer__meta dd {
+  margin: 0;
+  color: var(--text);
+  min-width: 0;
+}
+.artoo-drawer__footer {
+  padding-top: var(--sp-2, 0.5rem);
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+}
+.artoo-drawer__footer a {
+  color: var(--accent);
+  text-decoration: none;
+}
+.artoo-drawer__footer a:hover {
+  text-decoration: underline;
+}
+@media print {
+  .artoo-drawer { display: none; }
+}
+</style>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-5KKW832H"></script>
 <script>
@@ -28,7 +122,7 @@
     <div class="article-kicker">report</div>
     <h1 class="article-title" data-artoo-src="a1">Marc Lavallee</h1>
     <p class="article-dek" data-artoo-src="a2">A running log of open-source releases, newest first.</p>
-    <p class="article-byline">Published <time datetime="2026-11-19">2026-11-19</time> · Updated <time datetime="2026-12-17">2026-12-17</time></p>
+    <p class="article-byline">Published <time datetime="2026-11-19">2026-11-19</time> · Updated <time datetime="2026-12-16">2026-12-16</time></p>
   </header>
   <nav class="toc" aria-label="On this page"><ol>
       <li><a href="#collaborate-with-agents">Collaborate with agents</a></li>
@@ -823,7 +917,7 @@
 <h2 id="january-2026" data-artoo-src="a142">January 2026</h2>
 <p data-artoo-src="a143"><strong>Jan 30 — <a href="https://github.com/lavallee/cub/releases">cub v0.27.0–v0.29.0</a>.</strong> A new Claude Agent SDK harness behind a harness abstraction, a ledger system, a punchlist command and a unified task CLI. 0.28.0 moves to one work-tracking model and invokes Claude Code for plan stages instead of generating them from templates. <a href="https://github.com/lavallee/cub">Code</a></p>
 <p data-artoo-src="a144"><strong>Jan 18 — <a href="https://github.com/lavallee/cub/releases">cub v0.13.0–v0.26.4</a>.</strong> Twenty-two releases in six days, starting with the rename from Curb to Cub. They add a vision-to-tasks pipeline, plan review, interview mode, document import, git workflow integration, a guardrails system for lessons learned, a Python core, a live dashboard, git worktrees for parallel work, a Docker sandbox mode and a hooks system. <a href="https://github.com/lavallee/cub">Code</a></p>
-<footer class="adm-hub-footer" id="admiralty-footer" data-block="html" data-src="content.md:931">
+<footer class="adm-hub-footer" id="admiralty-footer" data-block="html" data-src="content.md:929">
   <div class="adm-hub-inner">
     <div class="adm-hub-footer-top">
       <a class="adm-hub-footer-brand" href="https://www.lyra-forge.com">
@@ -855,6 +949,19 @@
     <a href="https://github.com/lavallee/artoo">Artoo</a>.
   </footer>
 </main>
+<details class="artoo-drawer no-print" data-artoo-provenance-drawer>
+  <summary class="artoo-drawer__pill">Provenance · built with artoo</summary>
+  <div class="artoo-drawer__panel" role="region" aria-label="Artifact provenance">
+    <div class="artoo-drawer__title">Marc Lavallee <code>release-log</code></div>
+    <dl class="artoo-drawer__meta">
+      <dt>Built</dt><dd><time datetime="2026-12-16T20:01:42Z">2026-12-16T20:01:42Z</time></dd>
+      <dt>Revision</dt><dd><code>bb54125</code></dd>
+      <dt>Source</dt><dd><code>content.md</code></dd>
+      <dt>Command</dt><dd><code>if [ ! -d site/lib/artoo-kit ]; then mkdir -p site/lib &amp;&amp; cp -R ../lib/artoo-kit site/lib/; fi</code></dd>
+    </dl>
+    <div class="artoo-drawer__footer">Self-contained artifact · <a href="https://lavallee.github.io/artoo/" rel="noopener noreferrer">artoo 0.14.0</a></div>
+  </div>
+</details>
 
 </body>
 </html>

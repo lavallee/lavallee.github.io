@@ -654,6 +654,10 @@ I build open-source tools for research, decision-making, journalism, and creativ
 
 ## December 2026
 
+**Dec 24: [daymark v0.16.0](https://github.com/lavallee/daymark/releases/tag/v0.16.0).** `daymark find TEXT --project ID` searches one project's tasks, and a mistyped command now names the one to run instead of listing all of them. Both come from counting what agents got wrong over four days of sessions. No schema change. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
+
+**Dec 24: [flip-genealogy v0.5.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.5.0).** `flipgen status PERSON` and `flipgen frontier PERSON` follow one person's ancestors: how far back the line goes, how much of it is documented without a break, and what would strengthen it. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
+
 **Dec 24: [flip-genealogy v0.4.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.4.0).** Fixes a privacy bug, so upgrade before sharing a file: someone added without being marked as living was exported to GEDCOM as dead, with their birth date. `flipgen check` and every export now warn about people who may be living. New commands list the records a person's own dates say should exist (`flipgen gaps`) and the witnesses who recur beside a family (`flipgen associates`). [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
 
 **Dec 24: [yoinker v0.6.0](https://github.com/lavallee/yoinker/releases/tag/v0.6.0).** Adds a guide to crediting the sources a project borrowed from: how to tell a debt from a comparison, where to look for ones nobody wrote down, and how to state them in a README. `credits.py` lists sources a repository names as an influence but does not credit. It is a first pass and misses debts worded in other ways. READMEs across these projects now have Credits sections. [Code](https://github.com/lavallee/yoinker) · [Docs](https://lavallee.github.io/yoinker/)

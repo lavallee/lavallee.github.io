@@ -530,6 +530,10 @@ I build open-source tools for research, decision-making, journalism, and creativ
       <p class="tool-ext">extensions: <a href="https://github.com/lavallee/flip-documents">documents</a> · <a href="https://github.com/lavallee/flip-github">github</a> · <a href="https://github.com/lavallee/flip-papers">papers</a> · <a href="https://github.com/lavallee/flip-reddit">reddit</a> · <a href="https://github.com/lavallee/flip-youtube">youtube</a> · <a href="https://github.com/lavallee/flip-publication">publication</a> · <a href="https://github.com/lavallee/flip-research">research</a> · <a href="https://github.com/lavallee/flip-examples">examples</a></p>
     </div>
     <div class="tool-item">
+      <a class="tool-name" href="https://github.com/lavallee/flip-genealogy">flip-genealogy</a>
+      <p class="tool-desc">Family history in plain files: every parent link graded by its evidence, with a browsable tree, GEDCOM and a book. <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/">Site</a></p>
+    </div>
+    <div class="tool-item">
       <a class="tool-name" href="https://github.com/lavallee/kickstand">kickstand</a>
       <p class="tool-desc">A shared reference for what people and agents have learned about public datasets. <a class="tool-inline-link" href="https://kickstand.fyi/">Site</a></p>
       <p class="tool-ext">companion: <a href="https://github.com/lavallee/kickstand-directory">kickstand-directory</a> (<a href="https://kickstand.fyi/directory/">browse</a>)</p>
@@ -650,9 +654,13 @@ I build open-source tools for research, decision-making, journalism, and creativ
 
 ## December 2026
 
+**Dec 24: [flip-genealogy v0.4.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.4.0).** Fixes a privacy bug, so upgrade before sharing a file: someone added without being marked as living was exported to GEDCOM as dead, with their birth date. `flipgen check` and every export now warn about people who may be living. New commands list the records a person's own dates say should exist (`flipgen gaps`) and the witnesses who recur beside a family (`flipgen associates`). [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
+
 **Dec 24: [yoinker v0.6.0](https://github.com/lavallee/yoinker/releases/tag/v0.6.0).** Adds a guide to crediting the sources a project borrowed from: how to tell a debt from a comparison, where to look for ones nobody wrote down, and how to state them in a README. `credits.py` lists sources a repository names as an influence but does not credit. It is a first pass and misses debts worded in other ways. READMEs across these projects now have Credits sections. [Code](https://github.com/lavallee/yoinker) · [Docs](https://lavallee.github.io/yoinker/)
 
 **Dec 24: [somm v0.35.1](https://github.com/lavallee/somm/releases/tag/v0.35.1).** Counts ChatGPT's newer usage-limit error as a quota event, refreshes the bundled price list, and ships LiteLLM's MIT license beside the price data derived from it. [Code](https://github.com/lavallee/somm) · [Docs](https://lavallee.github.io/somm/)
+
+**Dec 22: [flip-genealogy v0.3.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.3.0).** Adds many people, sources, events and links from one checked file (`flipgen apply`), drafts events from dates left in notes, exports GEDCOM 5.5.1 for services that do not read 7.0, and builds a family site and a book. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
 
 **Dec 17: [Spindle v0.12.2](https://github.com/lavallee/spindle/releases/tag/v0.12.2).** Houses can set a bounded deadline for optional query expansion. The default is unchanged, and ordinary search still works if expansion times out. [Code](https://github.com/lavallee/spindle) · [Docs](https://lavallee.github.io/spindle/)
 

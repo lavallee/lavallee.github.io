@@ -72,52 +72,10 @@ description: A running log of open-source releases, newest first.
     margin-bottom: 2.25rem;
   }
   .adm-hub-inner {
-    max-width: 56rem;
+    max-width: calc(var(--lf-max) + 2 * var(--lf-pad));
     margin: 0 auto;
-    padding: 0 1.5rem;
+    padding: 0 var(--lf-pad);
   }
-  .adm-hub-nav {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 1.15rem 0;
-    border-bottom: 1px solid var(--rule-d);
-    flex-wrap: wrap;
-  }
-  .adm-hub-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.65rem;
-    color: var(--white) !important;
-    text-decoration: none !important;
-    font: 400 1.6rem/1 var(--display);
-  }
-  .adm-hub-links {
-    display: flex;
-    align-items: center;
-    gap: 1.15rem;
-    flex-wrap: wrap;
-    font: 400 0.875rem/1.2 var(--font-ui);
-  }
-  .adm-hub-links a {
-    color: var(--mist) !important;
-    text-decoration: none !important;
-  }
-  .adm-hub-links a:hover {
-    color: var(--white) !important;
-    text-decoration: underline !important;
-  }
-  .adm-hub-theme {
-    background: transparent;
-    color: var(--mist);
-    border: 1px solid var(--rule-d);
-    border-radius: 4px;
-    padding: 0.3rem 0.6rem;
-    font: 500 0.75rem/1.2 var(--font-numeric);
-    cursor: pointer;
-  }
-  .adm-hub-theme:hover { color: var(--white); border-color: var(--sounding); }
   .adm-hub-body {
     padding: 2rem 0 2.5rem;
   }
@@ -257,7 +215,7 @@ description: A running log of open-source releases, newest first.
 
   /* Hide the duplicate markdown intro paragraph visually? No — keep it editable in Copycat!
      Style it cleanly as a compact hairline sub-strip if present. */
-  main.article { display: block; max-width: 56rem; margin: 0 auto; padding: 0 1.5rem 0;
+  main.article { display: block; max-width: calc(var(--lf-max) + 2 * var(--lf-pad)); margin: 0 auto; padding: 0 var(--lf-pad);
                  font: 400 1rem/1.65 var(--font-ui); color: var(--text);
                  background: var(--bg); }
 
@@ -274,8 +232,10 @@ description: A running log of open-source releases, newest first.
                            color: var(--text); margin: 0 0 0.25rem; }
   .catalog-group-head p { font: 400 0.94rem/1.45 var(--font-ui); color: var(--muted); margin: 0; }
 
-  .catalog-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+  main.article > p { max-width: 75ch; }
+  .catalog-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
                   gap: 1.25rem 2.25rem; }
+  @media (max-width: 1000px) { .catalog-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   @media (max-width: 640px) { .catalog-grid { grid-template-columns: 1fr; gap: 1rem; } }
 
   .tool-item { min-width: 0; }
@@ -330,72 +290,36 @@ description: A running log of open-source releases, newest first.
   [data-theme="dark"] main.article code { background: var(--watch); color: var(--white); }
 
   /* Full-bleed Night Watch shared sibling footer */
-  .adm-hub-footer {
-    background: var(--night);
-    color: var(--mist);
-    border-top: 1px solid var(--rule-d);
-    width: 100vw;
-    margin-left: calc(50% - 50vw);
-    margin-top: 3.5rem;
-    padding: 2.5rem 0 3rem;
-    font-size: 0.875rem;
-  }
-  .adm-hub-footer-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-bottom: 1.25rem;
-    border-bottom: 1px solid var(--rule-d);
-    margin-bottom: 1.25rem;
-  }
-  .adm-hub-footer-brand {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    color: var(--white) !important;
-    font: 400 1.25rem/1 var(--display);
-    text-decoration: none !important;
-  }
-  .adm-hub-siblings {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem 1.15rem;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-    font: 500 0.8125rem/1.5 var(--font-numeric);
-  }
-  .adm-hub-siblings a { color: var(--mist) !important; text-decoration: none !important; }
-  .adm-hub-siblings a:hover { color: var(--white) !important; text-decoration: underline !important; }
-  .adm-hub-footer-meta {
-    margin-top: 1.15rem;
-    font-size: 0.8125rem;
-    color: var(--sounding);
-    display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-  .adm-hub-footer-meta a { color: var(--mist) !important; text-decoration: none !important; }
-  .adm-hub-footer-meta a:hover { color: var(--white) !important; text-decoration: underline !important; }
+
+  /* Shared shell inside the article: full-bleed bands, and the article's link and heading styles stay out. */
+  main.article { padding-top: 0 !important; padding-bottom: 0 !important; }
+  main.article .lf-bar, main.article .lf-foot { width: 100vw; margin: 0 calc(50% - 50vw); }
+  main.article .lf-foot { margin-top: 3rem; }
+  main.article .lf-foot a, main.article .lf-bar a { color: #f4f7f8; }
+  main.article .lf-family h2 { font: 400 14px/1.4 var(--lf-sans); letter-spacing: 0; text-transform: none; color: #a9bdd4; margin: 0 0 8px; }
+  main.article .adm-hub-inner { max-width: calc(var(--lf-max) + 2 * var(--lf-pad)); padding: 0 var(--lf-pad); }
+  main.article .adm-hub-body h1 { font-size: clamp(44px, 6vw, 80px); line-height: 1.02; max-width: 24ch; text-wrap: balance; }
+  main.article .adm-showcase-caption code { background: var(--watch); color: var(--white); }
+  .adm-demo-strip { color: var(--mist); }
 </style>
-<header class="adm-hub-hero">
-  <div class="adm-hub-inner">
-    <nav class="adm-hub-nav" aria-label="Primary">
-      <a class="adm-hub-brand" href="https://lavallee.github.io/">
-        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0b1e36"/><svg x="12.84" y="5.60" width="38.32" height="52.8" viewBox="0 0 38.32 52.8"><polyline points="31.92,11.48 23.32,6.40 22.84,18.24 31.92,11.48" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22.84,18.24 11.56,22.28 6.40,46.40 16.68,42.56 22.84,18.24" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 6.5"/><path d="M 31.92,0.68 Q 32.51,10.29 37.32,11.48 Q 32.51,12.67 31.92,22.28 Q 31.33,12.67 26.52,11.48 Q 31.33,10.29 31.92,0.68 Z" fill="#f06aa8"/></svg></svg>
-        <span>Marc Lavallee</span>
-      </a>
-      <div class="adm-hub-links">
-        <a href="https://github.com/lavallee">GitHub</a>
-        <a href="https://www.lyra-forge.com">Lyra Forge</a>
+<link rel="stylesheet" href="lf/lyra-shell.css">
+<header class="lf-bar">
+  <div class="lf-wrap">
+    <nav class="lf-nav" aria-label="Primary">
+      <div class="lf-id"><a class="lf-brand" href="https://lavallee.github.io/"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">Marc Lavallee</span></a></div>
+      <div class="lf-links">
+        <a href="#project-catalog">Tools</a>
+        <a href="#december-2026">Releases</a>
+        <a href="https://lyra-forge.com/">Lyra Forge</a>
         <a href="https://www.lyra-tk.com">Lyra TK</a>
-        <a href="#december-2026">Release log</a>
-        <button type="button" class="adm-hub-theme" id="adm-theme-toggle" aria-label="Toggle dark mode">night watch</button>
+        <a href="https://github.com/lavallee">GitHub</a>
       </div>
+      <button type="button" class="lf-theme" id="adm-theme-toggle" aria-label="Switch between light and dark">Dark</button>
     </nav>
+  </div>
+</header>
+<div class="adm-hub-hero">
+  <div class="adm-hub-inner">
     <div class="adm-hub-body">
       <h1>Open-source tools for research, decisions, and work with AI.</h1>
       <div class="adm-showcase" aria-label="Interactive tool demonstrations">
@@ -450,7 +374,7 @@ description: A running log of open-source releases, newest first.
       </div>
     </div>
   </div>
-</header>
+</div>
 <script>
   (function () {
     var root = document.documentElement;
@@ -460,7 +384,7 @@ description: A running log of open-source releases, newest first.
     var initial = saved || (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
     function apply(mode) {
       root.setAttribute("data-theme", mode);
-      if (btn) btn.textContent = mode === "dark" ? "admiralty day" : "night watch";
+      if (btn) btn.textContent = mode === "dark" ? "Light" : "Dark";
     }
     apply(initial);
     if (btn) {
@@ -491,6 +415,7 @@ description: A running log of open-source releases, newest first.
 I build open-source tools for research, decision-making, journalism, and creative work with AI. Find me on [GitHub](https://github.com/lavallee), [X](https://x.com/lavallee), and [LinkedIn](https://www.linkedin.com/in/marclavallee); the studio lives at [Lyra Forge](https://www.lyra-forge.com) and [Lyra-TK](https://www.lyra-tk.com). [Release log ↓](#december-2026)
 
 ::: html #project-catalog
+<!-- lf:catalog -->
 <div class="catalog-group">
   <div class="catalog-group-head">
     <h3>Collaborate with agents</h3>
@@ -498,26 +423,29 @@ I build open-source tools for research, decision-making, journalism, and creativ
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/toucan">toucan</a>
-      <p class="tool-desc">An infinite canvas you edit by hand while your agents edit it beside you. <a class="tool-inline-link" href="https://lavallee.github.io/toucan/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/toucan/explorer.html">Explorer</a></p>
-      <p class="tool-ext">companion: <a href="https://github.com/lavallee/toucan-source-daymark">toucan-source-daymark</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/toucan/">toucan</a>
+      <p class="tool-desc">An infinite canvas in the browser that you edit by hand while your agents edit it beside you. <a class="tool-inline-link" href="https://lavallee.github.io/toucan/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/toucan/explorer.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/toucan">Source</a></p>
+      <p class="tool-ext">with <a href="https://github.com/lavallee/toucan-source-daymark">toucan-source-daymark</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/leyline">leyline</a>
-      <p class="tool-desc">Shared working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity. <a class="tool-inline-link" href="https://lavallee.github.io/leyline/">Docs</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/leyline/">leyline</a>
+      <p class="tool-desc">The working parts for tools where people and coding agents share a document: chat, providers, conversations, proposals, activity. <a class="tool-inline-link" href="https://lavallee.github.io/leyline/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/leyline">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/artoo">artoo</a>
-      <p class="tool-desc">Self-contained HTML mini-sites that pair a presentation with the research behind it. <a class="tool-inline-link" href="https://lavallee.github.io/artoo/">Docs</a></p>
-      <p class="tool-ext">companion: <a href="https://github.com/lavallee/artoo-mermaid">artoo-mermaid</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/artoo/">artoo</a>
+      <p class="tool-desc">Self-contained HTML mini-sites that pair a presentation with the research behind it. <a class="tool-inline-link" href="https://lavallee.github.io/artoo/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/artoo">Source</a></p>
+      <p class="tool-ext">with <a href="https://github.com/lavallee/artoo-mermaid">artoo-mermaid</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/vizier">vizier</a>
-      <p class="tool-desc">Explore a table, then show a finding: the right chart, drawn from your rows, with the honesty notes a graphics desk would raise — and a critic for the result. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/vizier/playground.html">Playground</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/vizier/">vizier</a>
+      <p class="tool-desc">A graphics desk for you and your coding agent: explore a table, show a finding in the right chart, and critique the result. <a class="tool-inline-link" href="https://lavallee.github.io/vizier/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/vizier/playground.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/vizier">Source</a></p>
+    </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://lavallee.github.io/des/">des</a>
+      <p class="tool-desc">An audience-aware design practice for operator tools, public data, editorial and marketing sites. <a class="tool-inline-link" href="https://lavallee.github.io/des/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/des">Source</a></p>
     </div>
   </div>
 </div>
-
 <div class="catalog-group">
   <div class="catalog-group-head">
     <h3>Do better research &amp; work with data</h3>
@@ -525,26 +453,21 @@ I build open-source tools for research, decision-making, journalism, and creativ
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/flip">flip</a>
-      <p class="tool-desc">Format and tooling for plain-file, agent-driven research notebooks. <a class="tool-inline-link" href="https://lavallee.github.io/flip/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/flip/demo.html">Demo</a></p>
-      <p class="tool-ext">extensions: <a href="https://github.com/lavallee/flip-documents">documents</a> · <a href="https://github.com/lavallee/flip-github">github</a> · <a href="https://github.com/lavallee/flip-papers">papers</a> · <a href="https://github.com/lavallee/flip-reddit">reddit</a> · <a href="https://github.com/lavallee/flip-youtube">youtube</a> · <a href="https://github.com/lavallee/flip-publication">publication</a> · <a href="https://github.com/lavallee/flip-research">research</a> · <a href="https://github.com/lavallee/flip-examples">examples</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/flip/">flip</a>
+      <p class="tool-desc">Plain-file research notebooks that people and agents keep together, with every claim tied to its captured source. <a class="tool-inline-link" href="https://lavallee.github.io/flip/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/flip/demo.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/flip">Source</a></p>
+      <p class="tool-ext">with <a href="https://lavallee.github.io/flip-examples/">flip-examples</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/flip-genealogy">flip-genealogy</a>
-      <p class="tool-desc">Family history in plain files: every parent link graded by its evidence, with a browsable tree, GEDCOM and a book. <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/">Site</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/flip-genealogy/">flip-genealogy</a>
+      <p class="tool-desc">Family history in plain files: every parent link graded by its evidence, with a browsable tree, GEDCOM and a book. <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/demo-tree.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/flip-genealogy">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/kickstand">kickstand</a>
-      <p class="tool-desc">A shared reference for what people and agents have learned about public datasets. <a class="tool-inline-link" href="https://kickstand.fyi/">Site</a></p>
-      <p class="tool-ext">companion: <a href="https://github.com/lavallee/kickstand-directory">kickstand-directory</a> (<a href="https://kickstand.fyi/directory/">browse</a>)</p>
-    </div>
-    <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/pallet">pallet</a>
-      <p class="tool-desc">Local-first dataset acquisition with custody: capture the bytes, shape a documented table, publish immutable hash-pinned releases.</p>
+      <a class="tool-name" href="https://kickstand.fyi/">kickstand</a>
+      <p class="tool-desc">A shared reference for what people and agents have learned about public datasets. <a class="tool-inline-link" href="https://kickstand.fyi/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/kickstand">Source</a></p>
+      <p class="tool-ext">with <a href="https://kickstand.fyi/directory/">kickstand-directory</a></p>
     </div>
   </div>
 </div>
-
 <div class="catalog-group">
   <div class="catalog-group-head">
     <h3>Track work &amp; internal knowledge</h3>
@@ -552,33 +475,31 @@ I build open-source tools for research, decision-making, journalism, and creativ
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/daymark">daymark</a>
-      <p class="tool-desc">Tasks, plans, roadmaps, recurrence, and durable reminder state for people and their agents. <a class="tool-inline-link" href="https://lavallee.github.io/daymark/">Docs</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/daymark/">daymark</a>
+      <p class="tool-desc">Tasks, plans, recurrence, and durable reminders for people and their agents, in one local file. <a class="tool-inline-link" href="https://lavallee.github.io/daymark/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/daymark">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/eno">eno</a>
-      <p class="tool-desc">Structural intelligence and gardening for your Obsidian vault — CLI, MCP, and HTTP. <a class="tool-inline-link" href="https://lavallee.github.io/eno/">Docs</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/eno/">eno</a>
+      <p class="tool-desc">Structural intelligence and gardening for your Obsidian vault, over CLI, MCP and HTTP. <a class="tool-inline-link" href="https://lavallee.github.io/eno/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/eno">Source</a></p>
     </div>
   </div>
 </div>
-
 <div class="catalog-group">
   <div class="catalog-group-head">
     <h3>Manage &amp; transfer agent skills</h3>
-    <p>Choose, evaluate, and hand over skills — and borrow what transfers.</p>
+    <p>Choose, evaluate, and hand over skills, and borrow what transfers.</p>
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/spindle">spindle</a>
-      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use. <a class="tool-inline-link" href="https://lavallee.github.io/spindle/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/spindle/explorer.html">Explorer</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/spindle/">spindle</a>
+      <p class="tool-desc">Choose, hand over, evaluate, and track the skills coding agents use. <a class="tool-inline-link" href="https://lavallee.github.io/spindle/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/spindle/explorer.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/spindle">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/yoinker">yoinker</a>
-      <p class="tool-desc">Understand how an external tool works; yoink and track what transfers. <a class="tool-inline-link" href="https://lavallee.github.io/yoinker/">Site</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/yoinker/">yoinker</a>
+      <p class="tool-desc">Understand how an outside tool or idea works, then borrow, try, track or reject what transfers. <a class="tool-inline-link" href="https://lavallee.github.io/yoinker/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/yoinker">Source</a></p>
     </div>
   </div>
 </div>
-
 <div class="catalog-group">
   <div class="catalog-group-head">
     <h3>Run AI infrastructure &amp; operations</h3>
@@ -586,24 +507,44 @@ I build open-source tools for research, decision-making, journalism, and creativ
   </div>
   <div class="catalog-grid">
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/somm">somm</a>
-      <p class="tool-desc">LLM call management and optimization: telemetry, routing, quota tracking, and model memory. <a class="tool-inline-link" href="https://lavallee.github.io/somm/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/somm/simulator.html">Simulator</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/somm/">somm</a>
+      <p class="tool-desc">A local meter and memory for your model calls: telemetry, routing, quotas, and which model fits which job. <a class="tool-inline-link" href="https://lavallee.github.io/somm/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/somm/simulator.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/somm">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/gipper">gipper</a>
-      <p class="tool-desc">Run GPU jobs across cloud markets: estimates, collection, verified teardown, and a local ledger. <a class="tool-inline-link" href="https://lavallee.github.io/gipper/">Docs</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/gipper/">gipper</a>
+      <p class="tool-desc">Run GPU jobs across cloud markets from one file: whole-job estimates, collected results, verified teardown. <a class="tool-inline-link" href="https://lavallee.github.io/gipper/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/gipper">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/milton">milton</a>
-      <p class="tool-desc">Graded, typed findings over agent exhaust — sessions, receipts, ledgers, and git. <a class="tool-inline-link" href="https://lavallee.github.io/milton/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/milton/analyzer.html">Analyzer</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/milton/">milton</a>
+      <p class="tool-desc">Understand what your coding agents actually did: graded findings from transcripts, receipts, ledgers and git. <a class="tool-inline-link" href="https://lavallee.github.io/milton/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/milton/analyzer.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/milton">Source</a></p>
     </div>
     <div class="tool-item">
-      <a class="tool-name" href="https://github.com/lavallee/chip">chip</a>
-      <p class="tool-desc">Move the code-vs-model boundary on production evidence: seat rules, models, and noise-floored shadows behind one Python function (<code>chipsocket</code>), and package standing judgments with receipts and fail-closed authority (<code>chip</code>). <a class="tool-inline-link" href="https://lavallee.github.io/chip/">Docs</a> · <a class="tool-inline-link" href="https://lavallee.github.io/chip/#use-cases">Use Cases</a> · <a class="tool-inline-link" href="https://lavallee.github.io/chip/vs-routers.html">vs Routers</a></p>
-      <p class="tool-ext">companion: <a href="https://github.com/lavallee/chipsocket">chipsocket</a></p>
+      <a class="tool-name" href="https://lavallee.github.io/chip/">chip</a>
+      <p class="tool-desc">Find where code should decide and where a model should, on production evidence, with a receipt for every call. <a class="tool-inline-link" href="https://lavallee.github.io/chip/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/chip">Source</a></p>
+      <p class="tool-ext">with <a href="https://lavallee.github.io/chip/#socket">chipsocket</a></p>
     </div>
   </div>
 </div>
+<div class="catalog-group">
+  <div class="catalog-group-head">
+    <h3>Smaller tools</h3>
+  </div>
+  <div class="catalog-grid">
+    <div class="tool-item">
+      <a class="tool-name" href="https://github.com/lavallee/pallet">pallet</a>
+      <p class="tool-desc">Local-first dataset acquisition: capture the bytes, shape a documented table, publish hash-pinned releases.</p>
+    </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://github.com/lavallee/datasette-dossier">datasette-dossier</a>
+      <p class="tool-desc">Readable, themeable profile pages for the people, places and things in a Datasette database.</p>
+    </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://github.com/lavallee/llm-bingo">llm-bingo</a>
+      <p class="tool-desc">Bingo for LLM-isms, scored against your own Claude transcripts.</p>
+    </div>
+  </div>
+</div>
+<!-- /lf:catalog -->
 
 <div class="marketplace-box">
   <p class="marketplace-box-title">Install in Claude Code or Codex</p>
@@ -945,30 +886,22 @@ I build open-source tools for research, decision-making, journalism, and creativ
 **Jan 18 — [cub v0.13.0–v0.26.4](https://github.com/lavallee/cub/releases).** Twenty-two releases in six days, starting with the rename from Curb to Cub. They add a vision-to-tasks pipeline, plan review, interview mode, document import, git workflow integration, a guardrails system for lessons learned, a Python core, a live dashboard, git worktrees for parallel work, a Docker sandbox mode and a hooks system. [Code](https://github.com/lavallee/cub)
 
 ::: html #admiralty-footer
-<footer class="adm-hub-footer">
-  <div class="adm-hub-inner">
-    <div class="adm-hub-footer-top">
-      <a class="adm-hub-footer-brand" href="https://www.lyra-forge.com">
-        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 64 64" aria-hidden="true"><rect width="64" height="64" rx="13" fill="#0f2a4a"/><svg x="12.84" y="5.60" width="38.32" height="52.8" viewBox="0 0 38.32 52.8"><polyline points="31.92,11.48 23.32,6.40 22.84,18.24 31.92,11.48" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><polyline points="22.84,18.24 11.56,22.28 6.40,46.40 16.68,42.56 22.84,18.24" fill="none" stroke="#f4f7f8" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0 6.5"/><path d="M 31.92,0.68 Q 32.51,10.29 37.32,11.48 Q 32.51,12.67 31.92,22.28 Q 31.33,12.67 26.52,11.48 Q 31.33,10.29 31.92,0.68 Z" fill="#f06aa8"/></svg></svg>
-        <span>Lyra Forge Open Source</span>
-      </a>
-      <ul class="adm-hub-siblings" aria-label="Tier 1 open-source tools">
-        <li><a href="https://lavallee.github.io/somm/">somm</a></li>
-        <li><a href="https://lavallee.github.io/milton/">milton</a></li>
-        <li><a href="https://lavallee.github.io/vizier/">vizier</a></li>
-        <li><a href="https://lavallee.github.io/artoo/">artoo</a></li>
-        <li><a href="https://lavallee.github.io/daymark/">daymark</a></li>
-        <li><a href="https://lavallee.github.io/spindle/">spindle</a></li>
-        <li><a href="https://lavallee.github.io/toucan/">toucan</a></li>
-        <li><a href="https://lavallee.github.io/flip/">flip</a></li>
-        <li><a href="https://lavallee.github.io/yoinker/">yoinker</a></li>
-        <li><a href="https://lavallee.github.io/leyline/">leyline</a></li>
-      </ul>
+<footer class="lf-foot">
+  <div class="lf-wrap">
+    <div class="lf-foot-top">
+      <a class="lf-brand lf-id" href="https://lyra-forge.com/open-source/"><img src="lf/mark.svg" alt="" width="25" height="34"><span class="lf-name">Lyra Forge open source</span></a>
+      <div class="lf-project"><a href="https://github.com/lavallee">GitHub</a><a href="https://github.com/lyra-forge/marketplace">Plugins for Claude Code and Codex</a></div>
     </div>
-    <div class="adm-hub-footer-meta">
-      <span>Built with <a href="https://lavallee.github.io/artoo/">artoo</a> · Admiralty system</span>
-      <span><a href="https://github.com/lavallee">github.com/lavallee</a> · <a href="https://www.lyra-forge.com">lyra-forge.com</a></span>
-    </div>
+    <nav class="lf-family" aria-label="Lyra Forge open-source tools">
+<!-- lf:family -->
+<div><h2>Collaborate</h2><ul><li><a href="https://lavallee.github.io/toucan/">toucan</a></li><li><a href="https://lavallee.github.io/leyline/">leyline</a></li><li><a href="https://lavallee.github.io/artoo/">artoo</a></li><li><a href="https://lavallee.github.io/vizier/">vizier</a></li><li><a href="https://lavallee.github.io/des/">des</a></li></ul></div>
+<div><h2>Research &amp; data</h2><ul><li><a href="https://lavallee.github.io/flip/">flip</a></li><li><a href="https://lavallee.github.io/flip-genealogy/">flip-genealogy</a></li><li><a href="https://kickstand.fyi/">kickstand</a></li></ul></div>
+<div><h2>Work &amp; knowledge</h2><ul><li><a href="https://lavallee.github.io/daymark/">daymark</a></li><li><a href="https://lavallee.github.io/eno/">eno</a></li></ul></div>
+<div><h2>Agent skills</h2><ul><li><a href="https://lavallee.github.io/spindle/">spindle</a></li><li><a href="https://lavallee.github.io/yoinker/">yoinker</a></li></ul></div>
+<div><h2>Infrastructure</h2><ul><li><a href="https://lavallee.github.io/somm/">somm</a></li><li><a href="https://lavallee.github.io/gipper/">gipper</a></li><li><a href="https://lavallee.github.io/milton/">milton</a></li><li><a href="https://lavallee.github.io/chip/">chip</a></li></ul></div>
+<!-- /lf:family -->
+    </nav>
+    <div class="lf-foot-meta"><span>Made by Marc Lavallee at <a href="https://lyra-forge.com/">Lyra Forge</a>.</span><span>Built with <a href="https://lavallee.github.io/artoo/">artoo</a></span></div>
   </div>
 </footer>
 :::

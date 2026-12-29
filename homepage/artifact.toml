@@ -7,10 +7,10 @@ form = "article"
 look = "ledger"
 status = "live"
 created = "2026-11-19"
-updated = "2026-12-24"
+updated = "2026-12-29"
 
 [build]
-commands = ["if [ ! -d site/lib/artoo-kit ]; then mkdir -p site/lib && cp -R ../lib/artoo-kit site/lib/; fi"]
+commands = ["mkdir -p site && rm -rf site/lf && cp -R ../lf site/lf", "mkdir -p site/media && cp -R ../media/. site/media/", "if [ ! -d site/lib/artoo-kit ]; then mkdir -p site/lib && cp -R ../lib/artoo-kit site/lib/; fi"]
 
 [content]
 source = "content.md"

@@ -47,8 +47,14 @@ if 'href="favicon.svg"' not in html:
     inject += favicon
 if "GTM-5KKW832H" not in html:
     inject += snippet
+if 'property="og:image"' not in html:
+    inject += """<meta property="og:title" content="Marc Lavallee: open-source tools">
+<meta property="og:url" content="https://lavallee.github.io/">
+<meta property="og:image" content="https://lavallee.github.io/lf/card.png">
+<meta name="twitter:card" content="summary_large_image">
+"""
 if inject:
-    index.write_text(html.replace("</head>", f"{inject}</head>", 1), encoding="utf-8")
+    index.write_text(html.replace('<link rel="icon" href="lib/artoo-kit/favicon.svg">\n', "").replace("</head>", f"{inject}</head>", 1), encoding="utf-8")
 PY
 
 git add -A

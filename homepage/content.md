@@ -611,6 +611,12 @@ I build open-source tools for research, decision-making, journalism, and creativ
 
 ## December 2026
 
+**Dec 31 — [flip-genealogy v0.8.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.8.0).** One birth in a family tree cites two pages of the same register. Both citations stay in the original file when you import the tree. The [GEDCOM preview](https://lavallee.github.io/flip-genealogy/#preview) now points to each one. After upgrading, run `flipgen import-gedcom FILE --diff --json` again before approving an import. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
+
+**Dec 27 — [flip-genealogy v0.7.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.7.0).** You have the index entry. Did you ever see the original? `flipgen rel lack` records what’s missing and where to look. `flipgen evidence` shows which parent links to check first and how many ancestors depend on each one. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
+
+**Dec 27 — [flip-genealogy v0.6.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.6.0).** The [archive guide](https://lavallee.github.io/flip-genealogy/archives/) covers 265 sources in 79 countries and nations. It shows how to test a search and where records can slip through. If you imported a GEDCOM file with an earlier version, check people with no dates before sharing a tree. They may be living. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)
+
 **Dec 24: [daymark v0.16.0](https://github.com/lavallee/daymark/releases/tag/v0.16.0).** `daymark find TEXT --project ID` searches one project's tasks, and a mistyped command now names the one to run instead of listing all of them. Both come from counting what agents got wrong over four days of sessions. No schema change. [Code](https://github.com/lavallee/daymark) · [Docs](https://lavallee.github.io/daymark/)
 
 **Dec 24: [flip-genealogy v0.5.0](https://github.com/lavallee/flip-genealogy/releases/tag/v0.5.0).** `flipgen status PERSON` and `flipgen frontier PERSON` follow one person's ancestors: how far back the line goes, how much of it is documented without a break, and what would strengthen it. [Code](https://github.com/lavallee/flip-genealogy) · [Docs](https://lavallee.github.io/flip-genealogy/)

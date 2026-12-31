@@ -7,7 +7,7 @@ form = "article"
 look = "ledger"
 status = "live"
 created = "2026-11-19"
-updated = "2026-12-30"
+updated = "2026-12-31"
 
 [build]
 commands = ["mkdir -p site && rm -rf site/lf && cp -R ../lf site/lf && cp ../lf/favicon.svg site/favicon.svg", "mkdir -p site/media && cp -R ../media/. site/media/", "if [ ! -d site/lib/artoo-kit ]; then mkdir -p site/lib && cp -R ../lib/artoo-kit site/lib/; fi"]

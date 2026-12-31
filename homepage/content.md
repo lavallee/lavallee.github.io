@@ -444,6 +444,10 @@ I build open-source tools for research, decision-making, journalism, and creativ
       <a class="tool-name" href="https://lavallee.github.io/des/">des</a>
       <p class="tool-desc">An audience-aware design practice for operator tools, public data, editorial and marketing sites. <a class="tool-inline-link" href="https://lavallee.github.io/des/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/des">Source</a></p>
     </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://lavallee.github.io/copycat/">copycat</a>
+      <p class="tool-desc">Edit a web page where you read it, and save the change to its Markdown, HTML or TSX source. <a class="tool-inline-link" href="https://lavallee.github.io/copycat/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/copycat">Source</a></p>
+    </div>
   </div>
 </div>
 <div class="catalog-group">
@@ -458,8 +462,20 @@ I build open-source tools for research, decision-making, journalism, and creativ
       <p class="tool-ext">with <a href="https://lavallee.github.io/flip-examples/">flip-examples</a></p>
     </div>
     <div class="tool-item">
+      <a class="tool-name" href="https://lavallee.github.io/stringer/">stringer</a>
+      <p class="tool-desc">A reporter&#x27;s workbench for investigating one question at a time, over flip notebooks. <a class="tool-inline-link" href="https://lavallee.github.io/stringer/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/stringer">Source</a></p>
+    </div>
+    <div class="tool-item">
       <a class="tool-name" href="https://lavallee.github.io/flip-genealogy/">flip-genealogy</a>
       <p class="tool-desc">Family history in plain files: every parent link graded by its evidence, with a browsable tree, GEDCOM and a book. <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/">Site</a> · <a class="tool-inline-link" href="https://lavallee.github.io/flip-genealogy/demo-tree.html">Demo</a> · <a class="tool-inline-link" href="https://github.com/lavallee/flip-genealogy">Source</a></p>
+    </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://lavallee.github.io/aldus/">aldus</a>
+      <p class="tool-desc">Set a researched family history as a printed book, with its records and its sources. <a class="tool-inline-link" href="https://lavallee.github.io/aldus/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/aldus">Source</a></p>
+    </div>
+    <div class="tool-item">
+      <a class="tool-name" href="https://lavallee.github.io/tycho/">tycho</a>
+      <p class="tool-desc">Print-quality maps for family history, from a short YAML file. <a class="tool-inline-link" href="https://lavallee.github.io/tycho/">Site</a> · <a class="tool-inline-link" href="https://github.com/lavallee/tycho">Source</a></p>
     </div>
     <div class="tool-item">
       <a class="tool-name" href="https://kickstand.fyi/">kickstand</a>
@@ -894,8 +910,8 @@ I build open-source tools for research, decision-making, journalism, and creativ
     </div>
     <nav class="lf-family" aria-label="Lyra Forge open-source tools">
 <!-- lf:family -->
-<div><h2>Collaborate</h2><ul><li><a href="https://lavallee.github.io/toucan/">toucan</a></li><li><a href="https://lavallee.github.io/leyline/">leyline</a></li><li><a href="https://lavallee.github.io/artoo/">artoo</a></li><li><a href="https://lavallee.github.io/vizier/">vizier</a></li><li><a href="https://lavallee.github.io/des/">des</a></li></ul></div>
-<div><h2>Research &amp; data</h2><ul><li><a href="https://lavallee.github.io/flip/">flip</a></li><li><a href="https://lavallee.github.io/flip-genealogy/">flip-genealogy</a></li><li><a href="https://kickstand.fyi/">kickstand</a></li></ul></div>
+<div><h2>Collaborate</h2><ul><li><a href="https://lavallee.github.io/toucan/">toucan</a></li><li><a href="https://lavallee.github.io/leyline/">leyline</a></li><li><a href="https://lavallee.github.io/artoo/">artoo</a></li><li><a href="https://lavallee.github.io/vizier/">vizier</a></li><li><a href="https://lavallee.github.io/des/">des</a></li><li><a href="https://lavallee.github.io/copycat/">copycat</a></li></ul></div>
+<div><h2>Research &amp; data</h2><ul><li><a href="https://lavallee.github.io/flip/">flip</a></li><li><a href="https://lavallee.github.io/stringer/">stringer</a></li><li><a href="https://lavallee.github.io/flip-genealogy/">flip-genealogy</a></li><li><a href="https://lavallee.github.io/aldus/">aldus</a></li><li><a href="https://lavallee.github.io/tycho/">tycho</a></li><li><a href="https://kickstand.fyi/">kickstand</a></li></ul></div>
 <div><h2>Work &amp; knowledge</h2><ul><li><a href="https://lavallee.github.io/daymark/">daymark</a></li><li><a href="https://lavallee.github.io/eno/">eno</a></li></ul></div>
 <div><h2>Agent skills</h2><ul><li><a href="https://lavallee.github.io/spindle/">spindle</a></li><li><a href="https://lavallee.github.io/yoinker/">yoinker</a></li></ul></div>
 <div><h2>Infrastructure</h2><ul><li><a href="https://lavallee.github.io/somm/">somm</a></li><li><a href="https://lavallee.github.io/gipper/">gipper</a></li><li><a href="https://lavallee.github.io/milton/">milton</a></li><li><a href="https://lavallee.github.io/chip/">chip</a></li></ul></div>
